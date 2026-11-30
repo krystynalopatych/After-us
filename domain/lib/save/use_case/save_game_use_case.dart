@@ -3,6 +3,7 @@ import 'package:domain/construction/repository/construction_repository.dart';
 import 'package:domain/day/repository/day_repository.dart';
 import 'package:domain/fridge/repository/fridge_repository.dart';
 import 'package:domain/garden/repository/garden_bed_repository.dart';
+import 'package:domain/goal/repository/goal_count_repository.dart';
 import 'package:domain/inventory/repository/inventory_repository.dart';
 import 'package:domain/location/repository/location_repository.dart';
 import 'package:domain/material/repository/material_repository.dart';
@@ -27,6 +28,7 @@ final class SaveGameUseCase {
   final DayRepository _dayRepository;
   final FridgeRepository _fridgeRepository;
   final GardenBedRepository _gardenBedRepository;
+  final GoalCountRepository _goalCountRepository;
   final InventoryRepository _inventoryRepository;
   final LocationRepository _locationRepository;
   final MaterialRepository _materialRepository;
@@ -48,6 +50,7 @@ final class SaveGameUseCase {
     required this._dayRepository,
     required this._fridgeRepository,
     required this._gardenBedRepository,
+    required this._goalCountRepository,
     required this._inventoryRepository,
     required this._locationRepository,
     required this._materialRepository,
@@ -84,6 +87,7 @@ final class SaveGameUseCase {
       mushroomFarm: _mushroomFarmRepository.farm,
       myceliumPatch: _myceliumRepository.patch,
       shelters: _shelterRepository.shelters,
+      goalCounts: _goalCountRepository.counts,
       meals: _mealRepository.meals,
     ),
   );

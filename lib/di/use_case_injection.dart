@@ -52,6 +52,7 @@ void registerUseCases() {
     ..registerFactory(
       () => BuildShelterUseCase(
         feedbackRepository: diContainer.get(),
+        goalCountRepository: diContainer.get(),
         inventoryRepository: diContainer.get(),
         selectionRepository: diContainer.get(),
         shelterRepository: diContainer.get(),
@@ -125,6 +126,7 @@ void registerUseCases() {
         fireRepository: diContainer.get(),
         dialogueRepository: diContainer.get(),
         feedbackRepository: diContainer.get(),
+        goalCountRepository: diContainer.get(),
         heroReactionRepository: diContainer.get(),
         inventoryRepository: diContainer.get(),
         materialRepository: diContainer.get(),
@@ -216,6 +218,7 @@ void registerUseCases() {
       () => LevelResultUseCase(
         constructionRepository: diContainer.get(),
         dayRepository: diContainer.get(),
+        goalCountRepository: diContainer.get(),
       ),
     )
     ..registerFactory(
@@ -245,6 +248,7 @@ void registerUseCases() {
         dialogueRepository: diContainer.get(),
         feedbackRepository: diContainer.get(),
         gardenBedRepository: diContainer.get(),
+        goalCountRepository: diContainer.get(),
         mushroomFarmRepository: diContainer.get(),
         myceliumRepository: diContainer.get(),
         heroReactionRepository: diContainer.get(),
@@ -296,6 +300,7 @@ void registerUseCases() {
         dayRepository: diContainer.get(),
         fridgeRepository: diContainer.get(),
         gardenBedRepository: diContainer.get(),
+        goalCountRepository: diContainer.get(),
         inventoryRepository: diContainer.get(),
         locationRepository: diContainer.get(),
         materialRepository: diContainer.get(),
@@ -358,6 +363,7 @@ void registerUseCases() {
         fireRepository: diContainer.get(),
         fridgeRepository: diContainer.get(),
         gardenBedRepository: diContainer.get(),
+        goalCountRepository: diContainer.get(),
         inventoryRepository: diContainer.get(),
         locationRepository: diContainer.get(),
         materialRepository: diContainer.get(),

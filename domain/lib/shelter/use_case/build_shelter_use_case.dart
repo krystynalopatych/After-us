@@ -1,5 +1,6 @@
 import 'package:domain/feedback/model/feedback_message.dart';
 import 'package:domain/feedback/repository/feedback_repository.dart';
+import 'package:domain/goal/repository/goal_count_repository.dart';
 import 'package:domain/inventory/model/inventory_item.dart';
 import 'package:domain/inventory/repository/inventory_repository.dart';
 import 'package:domain/selection/repository/selection_repository.dart';
@@ -9,6 +10,7 @@ import 'package:domain/sound/repository/sound_repository.dart';
 
 final class BuildShelterUseCase {
   final FeedbackRepository _feedbackRepository;
+  final GoalCountRepository _goalCountRepository;
   final InventoryRepository _inventoryRepository;
   final SelectionRepository _selectionRepository;
   final ShelterRepository _shelterRepository;
@@ -16,6 +18,7 @@ final class BuildShelterUseCase {
 
   const BuildShelterUseCase({
     required this._feedbackRepository,
+    required this._goalCountRepository,
     required this._inventoryRepository,
     required this._selectionRepository,
     required this._shelterRepository,
@@ -39,6 +42,9 @@ final class BuildShelterUseCase {
     final isLastOfStack = stack?.count == 1;
     _inventoryRepository.takeAt(slot);
     _shelterRepository.addPart(site);
+    if (_shelterRepository.shelters[site].isBuilt) {
+      _goalCountRepository.add(.shelter);
+    }
     if (isLastOfStack) {
       _selectionRepository.reset();
     }

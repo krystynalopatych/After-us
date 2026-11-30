@@ -1,0 +1,4 @@
+enum CountedGoal {
+  shelter,
+  soap,
+}

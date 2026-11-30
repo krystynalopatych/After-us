@@ -6,6 +6,7 @@ import 'package:data/dialogue/repository/dialogue_repository_impl.dart';
 import 'package:data/dialogue/repository/hero_reaction_repository_impl.dart';
 import 'package:data/feedback/repository/feedback_repository_impl.dart';
 import 'package:data/garden/repository/garden_bed_repository_impl.dart';
+import 'package:data/goal/repository/goal_count_repository_impl.dart';
 import 'package:data/mushroom/repository/mushroom_farm_repository_impl.dart';
 import 'package:data/mycelium/repository/mycelium_repository_impl.dart';
 import 'package:data/player/repository/player_repository_impl.dart';
@@ -59,6 +60,7 @@ void main() {
       dialogueRepository: dialogue,
       feedbackRepository: feedback,
       gardenBedRepository: GardenBedRepositoryImpl(),
+      goalCountRepository: GoalCountRepositoryImpl(),
       mushroomFarmRepository: MushroomFarmRepositoryImpl(),
       myceliumRepository: MyceliumRepositoryImpl(),
       heroReactionRepository: heroReaction,

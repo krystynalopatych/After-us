@@ -1,3 +1,6 @@
+import 'dart:math';
+
+import 'package:domain/goal/model/counted_goal.dart';
 import 'package:domain/progress/model/game_level.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -41,9 +44,6 @@ class _GoalPageState extends State<GoalPage> {
 
   @override
   Widget build(BuildContext context) {
-    final (colors, typography) = context.colorsTypography;
-    final images = context.images;
-
     return BlocBuilder<GoalBloc, GoalState>(
       bloc: _bloc,
       builder: (context, state) => Stack(
@@ -58,23 +58,16 @@ class _GoalPageState extends State<GoalPage> {
                 spacing: _rowSpacing,
                 children: [
                   for (final goal in widget.level.goals)
-                    Row(
-                      mainAxisSize: .min,
-                      spacing: _iconSpacing,
-                      children: [
-                        Text(
-                          goal.title,
-                          style: typography.headline.copyWith(color: colors.base.white),
-                        ),
-                        SizedBox.fromSize(
-                          size: _iconSize,
-                          child: AnimatedOpacity(
-                            opacity: state.built.contains(goal) ? 1 : _pendingOpacity,
-                            duration: _doneDuration,
-                            child: images.imgDoneIcon.image(fit: .contain),
-                          ),
-                        ),
-                      ],
+                    _row(
+                      context,
+                      goal.title,
+                      isDone: state.built.contains(goal),
+                    ),
+                  for (final MapEntry(key: goal, value: target) in widget.level.countedGoals.entries)
+                    _row(
+                      context,
+                      '${_title(goal)} ${min(state.counts[goal] ?? 0, target)}/$target',
+                      isDone: (state.counts[goal] ?? 0) >= target,
                     ),
                 ],
               ),
@@ -84,4 +77,36 @@ class _GoalPageState extends State<GoalPage> {
       ),
     );
   }
+
+  Widget _row(
+    BuildContext context,
+    String text, {
+    required bool isDone,
+  }) {
+    final (colors, typography) = context.colorsTypography;
+
+    return Row(
+      mainAxisSize: .min,
+      spacing: _iconSpacing,
+      children: [
+        Text(
+          text,
+          style: typography.headline.copyWith(color: colors.base.white),
+        ),
+        SizedBox.fromSize(
+          size: _iconSize,
+          child: AnimatedOpacity(
+            opacity: isDone ? 1 : _pendingOpacity,
+            duration: _doneDuration,
+            child: context.images.imgDoneIcon.image(fit: .contain),
+          ),
+        ),
+      ],
+    );
+  }
+
+  static String _title(CountedGoal goal) => switch (goal) {
+    .shelter => 'Shelter',
+    .soap => 'Soap',
+  };
 }

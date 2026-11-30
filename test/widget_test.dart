@@ -10,6 +10,7 @@ import 'package:data/dialogue/repository/hero_reaction_repository_impl.dart';
 import 'package:data/feedback/repository/feedback_repository_impl.dart';
 import 'package:data/fridge/repository/fridge_repository_impl.dart';
 import 'package:data/garden/repository/garden_bed_repository_impl.dart';
+import 'package:data/goal/repository/goal_count_repository_impl.dart';
 import 'package:data/inventory/repository/inventory_repository_impl.dart';
 import 'package:data/location/repository/location_repository_impl.dart';
 import 'package:data/material/repository/material_repository_impl.dart';
@@ -47,6 +48,7 @@ import 'package:domain/dialogue/repository/hero_reaction_repository.dart';
 import 'package:domain/feedback/repository/feedback_repository.dart';
 import 'package:domain/fridge/repository/fridge_repository.dart';
 import 'package:domain/garden/repository/garden_bed_repository.dart';
+import 'package:domain/goal/repository/goal_count_repository.dart';
 import 'package:domain/inventory/model/inventory_item.dart';
 import 'package:domain/inventory/model/inventory_stack.dart';
 import 'package:domain/inventory/repository/inventory_repository.dart';
@@ -176,6 +178,7 @@ void main() {
       ..registerSingleton<FireRepository>(FireRepositoryImpl())
       ..registerSingleton<FridgeRepository>(FridgeRepositoryImpl())
       ..registerSingleton<GardenBedRepository>(GardenBedRepositoryImpl())
+      ..registerSingleton<GoalCountRepository>(GoalCountRepositoryImpl())
       ..registerSingleton<HeroReactionRepository>(HeroReactionRepositoryImpl())
       ..registerSingleton<InventoryRepository>(inventoryRepository ?? InventoryRepositoryImpl())
       ..registerSingleton<LocationRepository>(LocationRepositoryImpl())
