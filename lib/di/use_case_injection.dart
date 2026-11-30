@@ -51,6 +51,7 @@ void registerUseCases() {
       () => BuildStationUseCase(
         materialRepository: diContainer.get(),
         selectionRepository: diContainer.get(),
+        soundRepository: diContainer.get(),
         stationRepository: diContainer.get(),
       ),
     )
@@ -242,6 +243,7 @@ void registerUseCases() {
         inventoryRepository: diContainer.get(),
         mushroomFarmRepository: diContainer.get(),
         selectionRepository: diContainer.get(),
+        soundRepository: diContainer.get(),
         stationRepository: diContainer.get(),
       ),
     )

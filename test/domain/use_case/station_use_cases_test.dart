@@ -1,4 +1,5 @@
 import 'package:domain/material/model/game_material.dart';
+import 'package:domain/sound/model/game_sound.dart';
 import 'package:domain/station/model/station.dart';
 import 'package:domain/station/model/station_choice.dart';
 import 'package:domain/station/use_case/build_station_use_case.dart';
@@ -22,6 +23,7 @@ void main() {
     buildStation = BuildStationUseCase(
       materialRepository: deps.material,
       selectionRepository: deps.selection,
+      soundRepository: deps.sound,
       stationRepository: deps.station,
     );
   });
@@ -133,6 +135,10 @@ void main() {
           expect(
             deps.selection.selection.material,
             GameMaterial.wood,
+          );
+          expect(
+            deps.sound.played,
+            [GameSound.pickUp],
           );
         },
       );

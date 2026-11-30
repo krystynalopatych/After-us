@@ -1,3 +1,4 @@
+import 'package:domain/sound/model/game_sound.dart';
 import 'package:domain/station/model/station.dart';
 import 'package:domain/station/use_case/place_station_use_case.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,6 +17,7 @@ void main() {
       mushroomFarmRepository: deps.mushroom,
       inventoryRepository: deps.inventory,
       selectionRepository: deps.selection,
+      soundRepository: deps.sound,
       stationRepository: deps.station,
     );
   });
@@ -42,6 +44,10 @@ void main() {
         deps.selection.selection.slot,
         isNull,
       );
+      expect(
+        deps.sound.played,
+        [GameSound.pickUp],
+      );
     },
   );
 
@@ -61,6 +67,10 @@ void main() {
       );
       expect(
         deps.station.built,
+        isEmpty,
+      );
+      expect(
+        deps.sound.played,
         isEmpty,
       );
     },

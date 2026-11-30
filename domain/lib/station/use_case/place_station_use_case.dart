@@ -5,6 +5,7 @@ import 'package:domain/inventory/repository/inventory_repository.dart';
 import 'package:domain/mushroom/model/mushroom_farm.dart';
 import 'package:domain/mushroom/repository/mushroom_farm_repository.dart';
 import 'package:domain/selection/repository/selection_repository.dart';
+import 'package:domain/sound/repository/sound_repository.dart';
 import 'package:domain/station/model/station.dart';
 import 'package:domain/station/repository/station_repository.dart';
 
@@ -14,6 +15,7 @@ final class PlaceStationUseCase {
   final MushroomFarmRepository _mushroomFarmRepository;
   final InventoryRepository _inventoryRepository;
   final SelectionRepository _selectionRepository;
+  final SoundRepository _soundRepository;
   final StationRepository _stationRepository;
 
   const PlaceStationUseCase({
@@ -22,6 +24,7 @@ final class PlaceStationUseCase {
     required this._mushroomFarmRepository,
     required this._inventoryRepository,
     required this._selectionRepository,
+    required this._soundRepository,
     required this._stationRepository,
   });
 
@@ -49,6 +52,7 @@ final class PlaceStationUseCase {
     }
     _stationRepository.build(station);
     _selectionRepository.reset();
+    _soundRepository.play(.pickUp);
     _feedbackRepository.show(
       FeedbackMessage(
         text: switch (station) {
@@ -67,6 +71,7 @@ final class PlaceStationUseCase {
     }
     _gardenBedRepository.place();
     _selectionRepository.reset();
+    _soundRepository.play(.pickUp);
     _feedbackRepository.show(
       const FeedbackMessage(
         text: 'You set up the garden bed Plant 2 seeds in it',
@@ -91,6 +96,7 @@ final class PlaceStationUseCase {
     }
     _mushroomFarmRepository.place();
     _selectionRepository.reset();
+    _soundRepository.play(.pickUp);
     _feedbackRepository.show(
       const FeedbackMessage(
         text: 'You laid the wet cardboard Plant a wild mushroom on it',
