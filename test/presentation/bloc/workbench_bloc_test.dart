@@ -11,7 +11,7 @@ void main() {
   setUp(() async {
     deps = TestDependencies();
     await deps.register();
-    bloc = WorkbenchBloc()..add(const WorkbenchStarted());
+    bloc = WorkbenchBloc()..add(const WorkbenchStarted(.level1));
     await pumpEventQueue();
   });
 

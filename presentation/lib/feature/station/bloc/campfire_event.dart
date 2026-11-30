@@ -9,11 +9,18 @@ sealed class CampfireEvent extends Equatable {
 
 final class CampfireStarted extends CampfireEvent {
   final Station station;
+  final GameLevel level;
 
-  const CampfireStarted(this.station);
+  const CampfireStarted(
+    this.station,
+    this.level,
+  );
 
   @override
-  List<Object?> get props => [station];
+  List<Object?> get props => [
+    station,
+    level,
+  ];
 }
 
 final class CampfireSlotTapped extends CampfireEvent {

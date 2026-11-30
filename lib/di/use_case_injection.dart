@@ -26,6 +26,8 @@ import 'package:domain/progress/use_case/level_result_use_case.dart';
 import 'package:domain/progress/use_case/new_game_use_case.dart';
 import 'package:domain/progress/use_case/start_level_use_case.dart';
 import 'package:domain/save/use_case/save_game_use_case.dart';
+import 'package:domain/soap/use_case/soak_ash_use_case.dart';
+import 'package:domain/soap/use_case/wash_with_soap_use_case.dart';
 import 'package:domain/sound/use_case/hero_voice_use_case.dart';
 import 'package:domain/sound/use_case/mute_sound_use_case.dart';
 import 'package:domain/sound/use_case/play_message_sound_use_case.dart';
@@ -49,6 +51,7 @@ void registerUseCases() {
       () => BuildStationUseCase(
         materialRepository: diContainer.get(),
         selectionRepository: diContainer.get(),
+        soundRepository: diContainer.get(),
         stationRepository: diContainer.get(),
       ),
     )
@@ -115,9 +118,12 @@ void registerUseCases() {
       () => CraftUseCase(
         bookRepository: diContainer.get(),
         constructionRepository: diContainer.get(),
+        dialogueRepository: diContainer.get(),
         feedbackRepository: diContainer.get(),
+        heroReactionRepository: diContainer.get(),
         inventoryRepository: diContainer.get(),
         materialRepository: diContainer.get(),
+        playerRepository: diContainer.get(),
         selectionRepository: diContainer.get(),
         soundRepository: diContainer.get(),
         workbenchRepository: diContainer.get(),
@@ -237,6 +243,7 @@ void registerUseCases() {
         inventoryRepository: diContainer.get(),
         mushroomFarmRepository: diContainer.get(),
         selectionRepository: diContainer.get(),
+        soundRepository: diContainer.get(),
         stationRepository: diContainer.get(),
       ),
     )
@@ -285,6 +292,16 @@ void registerUseCases() {
       () => SetTimeSpeedUseCase(
         dayRepository: diContainer.get(),
         timeSpeedRepository: diContainer.get(),
+      ),
+    )
+    ..registerFactory(
+      () => SoakAshUseCase(
+        bookRepository: diContainer.get(),
+        feedbackRepository: diContainer.get(),
+        inventoryRepository: diContainer.get(),
+        materialRepository: diContainer.get(),
+        selectionRepository: diContainer.get(),
+        soundRepository: diContainer.get(),
       ),
     )
     ..registerFactory(
@@ -398,6 +415,17 @@ void registerUseCases() {
         selectionRepository: diContainer.get(),
         soundRepository: diContainer.get(),
         sunSpotRepository: diContainer.get(),
+      ),
+    )
+    ..registerFactory(
+      () => WashWithSoapUseCase(
+        dialogueRepository: diContainer.get(),
+        feedbackRepository: diContainer.get(),
+        heroReactionRepository: diContainer.get(),
+        inventoryRepository: diContainer.get(),
+        playerRepository: diContainer.get(),
+        selectionRepository: diContainer.get(),
+        soundRepository: diContainer.get(),
       ),
     )
     ..registerFactory(

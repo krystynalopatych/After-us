@@ -28,10 +28,10 @@ extension GameMaterialTitleExtension on GameMaterial {
     .clay => 'Clay',
     .oil => 'Oil',
     .chlorine => 'Chlorine',
-    .electronics => 'Electronics',
     .charcoal => 'Charcoal',
     .compost => 'Compost',
     .clayPot => 'Clay pot',
+    .ash => 'Ash',
   };
 }
 
@@ -63,11 +63,17 @@ extension InventoryItemTitleExtension on InventoryItem {
     .gardenBed => 'Garden bed',
     .greenhouse => 'Greenhouse',
     .wetCardboard => 'Wet cardboard',
+    .electronics => 'Electronics',
+    .lye => 'Lye',
+    .soap => 'Soap',
+    .ecoBrick => 'Eco-brick',
+    .myceliumBlock => 'Mycelium block',
+    .moserLamp => 'Moser lamp',
   };
 }
 
 extension PickupKindTitleExtension on PickupKind {
-  String get title => material?.title ?? food?.title ?? '';
+  String get title => material?.title ?? item?.title ?? '';
 }
 
 extension InventoryStackTitleExtension on InventoryStack {

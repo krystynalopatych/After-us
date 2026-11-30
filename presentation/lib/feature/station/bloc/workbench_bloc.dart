@@ -1,4 +1,5 @@
 import 'package:domain/book/repository/book_repository.dart';
+import 'package:domain/progress/model/game_level.dart';
 import 'package:domain/station/model/workbench_item.dart';
 import 'package:domain/station/repository/workbench_repository.dart';
 import 'package:domain/station/use_case/craft_use_case.dart';
@@ -33,6 +34,7 @@ class WorkbenchBloc extends Bloc<WorkbenchEvent, WorkbenchState> {
   ) {
     emit(
       WorkbenchState(
+        level: event.level,
         slots: _workbenchRepository.slots,
         hasNewRecord: _bookRepository.book.hasNewRecord,
       ),
@@ -57,5 +59,5 @@ class WorkbenchBloc extends Bloc<WorkbenchEvent, WorkbenchState> {
   void _onCraftTapped(
     WorkbenchCraftTapped event,
     Emitter<WorkbenchState> emit,
-  ) => _craftUseCase();
+  ) => _craftUseCase(state.level);
 }

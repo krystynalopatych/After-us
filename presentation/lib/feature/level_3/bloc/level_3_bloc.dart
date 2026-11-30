@@ -1,3 +1,4 @@
+import 'package:domain/dialogue/use_case/level_intro_use_case.dart';
 import 'package:domain/progress/model/game_level.dart';
 import 'package:domain/progress/use_case/start_level_use_case.dart';
 import 'package:equatable/equatable.dart';
@@ -10,9 +11,13 @@ part 'level_3_state.dart';
 class Level3Bloc extends Bloc<Level3Event, Level3State> {
   static const _level = GameLevel.level3;
 
+  final LevelIntroUseCase _levelIntroUseCase;
   final StartLevelUseCase _startLevelUseCase;
 
-  Level3Bloc() : _startLevelUseCase = diContainer.get(), super(const Level3State()) {
+  Level3Bloc()
+    : _levelIntroUseCase = diContainer.get(),
+      _startLevelUseCase = diContainer.get(),
+      super(const Level3State()) {
     on<Level3Started>(_onStarted);
     on<Level3Retried>(_onStarted);
   }
@@ -22,6 +27,7 @@ class Level3Bloc extends Bloc<Level3Event, Level3State> {
     Emitter<Level3State> emit,
   ) {
     _startLevelUseCase(_level);
+    _levelIntroUseCase(_level);
     emit(state.copyWith(run: state.run + 1));
   }
 }

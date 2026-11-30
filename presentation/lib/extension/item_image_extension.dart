@@ -33,6 +33,12 @@ extension InventoryItemImageExtension on InventoryItem {
       .gardenBed => images.imgGryadka,
       .greenhouse => images.imgGreenhouse,
       .wetCardboard => images.imgWetCardboard,
+      .electronics => images.imgProvoda,
+      .lye => images.imgLye,
+      .soap => images.imgSoap,
+      .ecoBrick => images.imgEcoBrick,
+      .myceliumBlock => images.imgMiceliumBlock,
+      .moserLamp => images.imgMoserLampIcon,
     };
   }
 }

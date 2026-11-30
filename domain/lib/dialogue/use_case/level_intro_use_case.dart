@@ -15,7 +15,8 @@ final class LevelIntroUseCase {
   void call(GameLevel level) {
     final intro = switch (level) {
       .level2 => HeroReaction.level2Intro,
-      .level1 || .level3 => null,
+      .level3 => HeroReaction.level3Intro,
+      .level1 => null,
     };
     if (intro != null && _heroReactionRepository.hear(intro)) {
       _dialogueRepository.say(intro.line);

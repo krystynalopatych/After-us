@@ -90,6 +90,57 @@ final class PickupRepositoryImpl implements PickupRepository {
     (.store, .seeds),
   ];
 
+  static const _level3 = <(GameLocation, PickupKind)>[
+    (.forest, .wood),
+    (.forest, .wood),
+    (.forest, .wood),
+    (.forest, .wood),
+    (.forest, .wood),
+    (.forest, .wood),
+    (.forest, .wood),
+    (.forest, .wood),
+    (.forest, .berryBush),
+    (.forest, .berryBush),
+    (.forest, .berryBush),
+    (.forest, .berryBush),
+    (.forest, .berryBush),
+    (.lake, .plastic),
+    (.lake, .plastic),
+    (.lake, .plastic),
+    (.lake, .plastic),
+    (.lake, .plastic),
+    (.lake, .plastic),
+    (.lake, .sand),
+    (.lake, .sand),
+    (.lake, .wood),
+    (.lake, .wood),
+    (.lake, .cattail),
+    (.lake, .cattail),
+    (.lake, .cattail),
+    (.garage, .plastic),
+    (.garage, .plastic),
+    (.garage, .plastic),
+    (.garage, .plastic),
+    (.garage, .plastic),
+    (.garage, .plastic),
+    (.garage, .plastic),
+    (.garage, .plastic),
+    (.garage, .oil),
+    (.garage, .oil),
+    (.garage, .oil),
+    (.garage, .chlorine),
+    (.garage, .chlorine),
+    (.garage, .cardboard),
+    (.garage, .cardboard),
+    (.garage, .cardboard),
+    (.garage, .cardboard),
+    (.garage, .wood),
+    (.garage, .wood),
+    (.garage, .wood),
+    (.garage, .electronics),
+    (.garage, .electronics),
+  ];
+
   final _pickupsController = StreamController<List<Pickup>>.broadcast();
   final _pickups = <Pickup>[];
 
@@ -104,7 +155,7 @@ final class PickupRepositoryImpl implements PickupRepository {
     final layout = switch (level) {
       .level1 => _level1,
       .level2 => _level2,
-      .level3 => const <(GameLocation, PickupKind)>[],
+      .level3 => _level3,
     };
     _pickups
       ..clear()

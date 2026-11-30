@@ -42,5 +42,7 @@ enum GameLevel {
 
   bool get hasSpoilage => this != level1;
 
+  bool get hasAsh => this == level3;
+
   GameLevel? get next => index + 1 < values.length ? values[index + 1] : null;
 }

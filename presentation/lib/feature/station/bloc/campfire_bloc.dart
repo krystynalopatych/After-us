@@ -1,4 +1,5 @@
 import 'package:domain/material/model/game_material.dart';
+import 'package:domain/progress/model/game_level.dart';
 import 'package:domain/selection/repository/selection_repository.dart';
 import 'package:domain/station/model/campfire_fuel.dart';
 import 'package:domain/station/model/campfire_recipe.dart';
@@ -36,7 +37,12 @@ class CampfireBloc extends Bloc<CampfireEvent, CampfireState> {
     CampfireStarted event,
     Emitter<CampfireState> emit,
   ) {
-    emit(state.copyWith(station: event.station));
+    emit(
+      state.copyWith(
+        station: event.station,
+        level: event.level,
+      ),
+    );
     return emit.onEach(
       _selectionRepository.selectionStream,
       onData: (selection) {
@@ -95,6 +101,7 @@ class CampfireBloc extends Bloc<CampfireEvent, CampfireState> {
       recipe,
       fuel,
       state.station,
+      state.level,
     );
     emit(state.copyWith(step: .done));
   }

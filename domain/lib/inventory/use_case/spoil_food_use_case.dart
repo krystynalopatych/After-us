@@ -77,6 +77,12 @@ final class SpoilFoodUseCase {
     .clayFridge ||
     .gardenBed ||
     .greenhouse ||
-    .wetCardboard => 'food',
+    .wetCardboard ||
+    .electronics ||
+    .lye ||
+    .soap ||
+    .ecoBrick ||
+    .myceliumBlock ||
+    .moserLamp => 'food',
   };
 }

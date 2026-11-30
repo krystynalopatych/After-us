@@ -220,10 +220,112 @@ void main() {
   );
 
   test(
-    'has no resources on level 3 yet',
+    'lays out level 3 resources from the design doc',
     () {
+      final pickups = (PickupRepositoryImpl()..startLevel(.level3)).pickups;
+
       expect(
-        (PickupRepositoryImpl()..startLevel(.level3)).pickups,
+        pickups,
+        hasLength(48),
+      );
+      expect(
+        count(
+          pickups,
+          .forest,
+          .wood,
+        ),
+        8,
+      );
+      expect(
+        count(
+          pickups,
+          .forest,
+          .berryBush,
+        ),
+        5,
+      );
+      expect(
+        count(
+          pickups,
+          .lake,
+          .plastic,
+        ),
+        6,
+      );
+      expect(
+        count(
+          pickups,
+          .lake,
+          .sand,
+        ),
+        2,
+      );
+      expect(
+        count(
+          pickups,
+          .lake,
+          .wood,
+        ),
+        2,
+      );
+      expect(
+        count(
+          pickups,
+          .lake,
+          .cattail,
+        ),
+        3,
+      );
+      expect(
+        count(
+          pickups,
+          .garage,
+          .plastic,
+        ),
+        8,
+      );
+      expect(
+        count(
+          pickups,
+          .garage,
+          .oil,
+        ),
+        3,
+      );
+      expect(
+        count(
+          pickups,
+          .garage,
+          .chlorine,
+        ),
+        2,
+      );
+      expect(
+        count(
+          pickups,
+          .garage,
+          .cardboard,
+        ),
+        4,
+      );
+      expect(
+        count(
+          pickups,
+          .garage,
+          .wood,
+        ),
+        3,
+      );
+      expect(
+        count(
+          pickups,
+          .garage,
+          .electronics,
+        ),
+        2,
+      );
+      expect(
+        pickups.where((pickup) => pickup.location == .house),
         isEmpty,
       );
     },

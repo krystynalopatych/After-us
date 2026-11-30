@@ -51,6 +51,15 @@ enum CampfireRecipe {
     materialCount: 2,
     product: .clayPot,
     needsCookingPot: false,
+  ),
+  makeSoap(
+    input: .lye,
+    output: .soap,
+    material: .oil,
+  ),
+  burnElectronics(
+    input: .electronics,
+    needsCookingPot: false,
   );
 
   final InventoryItem? input;
@@ -87,5 +96,5 @@ enum CampfireRecipe {
   static CampfireRecipe? fromItem(InventoryItem item) => values.where((recipe) => recipe.input == item).firstOrNull;
 
   static CampfireRecipe? fromMaterial(GameMaterial material) =>
-      values.where((recipe) => recipe.material == material).firstOrNull;
+      values.where((recipe) => recipe.input == null && recipe.material == material).firstOrNull;
 }

@@ -8,6 +8,7 @@ import 'package:domain/player/repository/player_repository.dart';
 import 'package:domain/player/use_case/consume_use_case.dart';
 import 'package:domain/player/use_case/eat_seeds_use_case.dart';
 import 'package:domain/selection/repository/selection_repository.dart';
+import 'package:domain/soap/use_case/wash_with_soap_use_case.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:presentation/di/di_container.dart';
@@ -22,6 +23,7 @@ class HudBloc extends Bloc<HudEvent, HudState> {
   final ConsumeUseCase _consumeUseCase;
   final EatSeedsUseCase _eatSeedsUseCase;
   final SelectionRepository _selectionRepository;
+  final WashWithSoapUseCase _washWithSoapUseCase;
 
   HudBloc()
     : _playerRepository = diContainer.get(),
@@ -30,6 +32,7 @@ class HudBloc extends Bloc<HudEvent, HudState> {
       _consumeUseCase = diContainer.get(),
       _eatSeedsUseCase = diContainer.get(),
       _selectionRepository = diContainer.get(),
+      _washWithSoapUseCase = diContainer.get(),
       super(
         HudState(
           stats: diContainer.get<PlayerRepository>().stats,
@@ -100,6 +103,9 @@ class HudBloc extends Bloc<HudEvent, HudState> {
       return;
     }
     final slot = state.selectedSlot;
+    if (slot != null && _washWithSoapUseCase(slot)) {
+      return;
+    }
     if (slot == null || !(state.inventory.elementAtOrNull(slot)?.item.isConsumable ?? false)) {
       return;
     }

@@ -121,10 +121,6 @@ void main() {
         3,
       );
       expect(
-        GameMaterial.electronics.airPoints,
-        5,
-      );
-      expect(
         GameMaterial.organics.airPoints,
         0,
       );
@@ -136,6 +132,7 @@ void main() {
         GameMaterial.seeds,
         GameMaterial.clay,
         GameMaterial.chlorine,
+        GameMaterial.ash,
       ]) {
         expect(
           material.airPoints,
@@ -157,12 +154,11 @@ void main() {
           GameMaterial.metal,
           GameMaterial.oil,
           GameMaterial.chlorine,
-          GameMaterial.electronics,
         ],
       );
       expect(
         GameMaterial.values.where((material) => material.pollutesSoil),
-        [GameMaterial.oil, GameMaterial.chlorine, GameMaterial.electronics],
+        [GameMaterial.oil, GameMaterial.chlorine],
       );
     },
   );
@@ -282,20 +278,20 @@ void main() {
         GameMaterial.wood,
       );
       expect(
-        PickupKind.cattail.food,
+        PickupKind.cattail.item,
         InventoryItem.cattailRoot,
       );
       expect(
-        PickupKind.algae.food,
+        PickupKind.algae.item,
         InventoryItem.algae,
       );
       expect(
-        PickupKind.berryBush.food,
+        PickupKind.berryBush.item,
         InventoryItem.berries,
       );
       for (final kind in PickupKind.values) {
         expect(
-          (kind.material == null) != (kind.food == null),
+          (kind.material == null) != (kind.item == null),
           isTrue,
           reason: kind.name,
         );

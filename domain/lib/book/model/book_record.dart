@@ -11,4 +11,9 @@ enum BookRecord {
   wetCardboard,
   mushroomFarm,
   clayPot,
+  ecoBrick,
+  moserLamp,
+  ash,
+  lye,
+  soap,
 }

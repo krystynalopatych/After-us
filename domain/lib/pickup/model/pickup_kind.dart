@@ -27,15 +27,15 @@ enum PickupKind {
     hint: "Food scraps. If I bury them, they'll turn into compost for the soil.",
   ),
   cattail(
-    food: .cattailRoot,
+    item: .cattailRoot,
     hint: "Cattail root. Raw it's tough, but cooked it should be filling.",
   ),
   algae(
-    food: .algae,
+    item: .algae,
     hint: 'Algae... Edible, but salty and hard. Maybe soaking them in clean water would help.',
   ),
   berryBush(
-    food: .berries,
+    item: .berries,
     hint: "Berries! Food and a little water. But I shouldn't eat only these all day.",
   ),
   clay(
@@ -51,17 +51,41 @@ enum PickupKind {
     hint: "Seeds! I shouldn't eat them... Planted in good soil, they'll feed me for days.",
   ),
   mushroomStump(
-    food: .mushrooms,
+    item: .mushrooms,
     hint: "Mushrooms on a stump. Raw they'll make me sick... better boil them, or save one to grow more.",
+  ),
+  oil(
+    material: .oil,
+    hint: 'Old engine oil... It would burn, but the smoke would be awful. Mixed with lye, it could become soap.',
+  ),
+  chlorine(
+    material: .chlorine,
+    hint: 'Chlorine. A few drops keep water clean for a long time... It could make a lamp that never runs out.',
+  ),
+  electronics(
+    item: .electronics,
+    hint: "Old wires and boards. They take up space... and there's poison inside if I break them open.",
   );
 
   final GameMaterial? material;
-  final InventoryItem? food;
+  final InventoryItem? item;
   final String hint;
 
   const PickupKind({
     this.material,
-    this.food,
+    this.item,
     required this.hint,
   });
+
+  String get trashName => material?.name ?? item?.name ?? name;
+
+  int get airPoints => material?.airPoints ?? item?.airPoints ?? 0;
+
+  bool get pollutesWater => material?.pollutesWater ?? item?.pollutesWater ?? false;
+
+  bool get pollutesSoil => material?.pollutesSoil ?? item?.pollutesSoil ?? false;
+
+  bool get isLiquid => material?.isLiquid ?? false;
+
+  bool get isTrash => material != null || item == .electronics;
 }

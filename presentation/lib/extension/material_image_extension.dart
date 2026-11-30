@@ -18,10 +18,10 @@ extension GameMaterialImageExtension on GameMaterial {
       .clay => images.imgClay,
       .oil => images.imgOil,
       .chlorine => images.imgChlorine,
-      .electronics => images.imgProvoda,
       .charcoal => images.imgCoal,
       .compost => images.imgKompost,
       .clayPot => images.imgClayPot,
+      .ash => images.imgAshes,
     };
   }
 }

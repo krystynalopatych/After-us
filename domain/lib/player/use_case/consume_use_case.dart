@@ -205,5 +205,11 @@ final class ConsumeUseCase {
     .gardenBed => 'a garden bed',
     .greenhouse => 'a greenhouse',
     .wetCardboard => 'wet cardboard',
+    .electronics => 'electronics',
+    .lye => 'lye',
+    .soap => 'soap',
+    .ecoBrick => 'an eco-brick',
+    .myceliumBlock => 'a mycelium block',
+    .moserLamp => 'a Moser lamp',
   };
 }

@@ -11,6 +11,7 @@ final class GameState extends Equatable {
   final WaterKind? waterChoice;
   final bool isBookOpen;
   final bool isNoteOpen;
+  final bool isSoilPolluted;
 
   const GameState({
     required this.location,
@@ -23,6 +24,7 @@ final class GameState extends Equatable {
     this.waterChoice,
     this.isBookOpen = false,
     this.isNoteOpen = false,
+    this.isSoilPolluted = false,
   });
 
   GameState copyWith({
@@ -36,6 +38,7 @@ final class GameState extends Equatable {
     WaterKind? Function()? waterChoice,
     bool? isBookOpen,
     bool? isNoteOpen,
+    bool? isSoilPolluted,
   }) => GameState(
     location: location ?? this.location,
     isMapOpen: isMapOpen ?? this.isMapOpen,
@@ -47,6 +50,7 @@ final class GameState extends Equatable {
     waterChoice: waterChoice != null ? waterChoice() : this.waterChoice,
     isBookOpen: isBookOpen ?? this.isBookOpen,
     isNoteOpen: isNoteOpen ?? this.isNoteOpen,
+    isSoilPolluted: isSoilPolluted ?? this.isSoilPolluted,
   );
 
   bool get isStationOpen => fireStation != null || isWorkbenchOpen || isFridgeOpen;
@@ -63,5 +67,6 @@ final class GameState extends Equatable {
     waterChoice,
     isBookOpen,
     isNoteOpen,
+    isSoilPolluted,
   ];
 }

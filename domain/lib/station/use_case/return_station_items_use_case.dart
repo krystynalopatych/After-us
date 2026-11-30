@@ -33,15 +33,14 @@ final class ReturnStationItemsUseCase {
         null,
       );
     }
-    switch (_fireRepository.recipe) {
-      case CampfireRecipe(:final input?):
-        _inventoryRepository.add(input);
-      case CampfireRecipe(:final material?, :final materialCount):
-        for (var i = 0; i < materialCount; i++) {
-          _materialRepository.add(material);
-        }
-      case _:
-        break;
+    final recipe = _fireRepository.recipe;
+    if (recipe?.input case final input?) {
+      _inventoryRepository.add(input);
+    }
+    if (recipe case CampfireRecipe(:final material?, :final materialCount)) {
+      for (var i = 0; i < materialCount; i++) {
+        _materialRepository.add(material);
+      }
     }
     _fireRepository.reset();
   }

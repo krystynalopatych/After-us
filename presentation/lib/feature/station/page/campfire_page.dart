@@ -1,3 +1,4 @@
+import 'package:domain/progress/model/game_level.dart';
 import 'package:domain/station/model/campfire_recipe.dart';
 import 'package:domain/station/model/station.dart';
 import 'package:flutter/material.dart';
@@ -15,9 +16,16 @@ class CampfirePage extends StatefulWidget {
 
   static Widget withBloc({
     required Station station,
+    required GameLevel level,
     required VoidCallback onClose,
   }) => BlocProvider(
-    create: (_) => CampfireBloc()..add(CampfireStarted(station)),
+    create: (_) => CampfireBloc()
+      ..add(
+        CampfireStarted(
+          station,
+          level,
+        ),
+      ),
     child: CampfirePage._(onClose: onClose),
   );
 

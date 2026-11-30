@@ -147,7 +147,7 @@ void main() {
             );
           }
           expect(
-            craft(),
+            craft(.level2),
             isTrue,
           );
           deps.workbench
@@ -160,7 +160,7 @@ void main() {
               const WorkbenchItem.material(.plastic),
             );
           expect(
-            craft(),
+            craft(.level2),
             isTrue,
           );
 
