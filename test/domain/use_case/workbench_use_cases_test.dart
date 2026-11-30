@@ -38,6 +38,7 @@ void main() {
       heroReactionRepository: deps.heroReaction,
       inventoryRepository: deps.inventory,
       materialRepository: deps.material,
+      myceliumRepository: deps.mycelium,
       playerRepository: deps.player,
       selectionRepository: deps.selection,
       soundRepository: deps.sound,

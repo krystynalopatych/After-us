@@ -10,6 +10,7 @@ import 'package:domain/inventory/repository/inventory_repository.dart';
 import 'package:domain/location/repository/location_repository.dart';
 import 'package:domain/material/repository/material_repository.dart';
 import 'package:domain/mushroom/repository/mushroom_farm_repository.dart';
+import 'package:domain/mycelium/repository/mycelium_repository.dart';
 import 'package:domain/pickup/repository/pickup_repository.dart';
 import 'package:domain/player/repository/meal_repository.dart';
 import 'package:domain/player/repository/player_repository.dart';
@@ -41,6 +42,7 @@ final class StartLevelUseCase {
   final LocationRepository _locationRepository;
   final MaterialRepository _materialRepository;
   final MushroomFarmRepository _mushroomFarmRepository;
+  final MyceliumRepository _myceliumRepository;
   final PickupRepository _pickupRepository;
   final MealRepository _mealRepository;
   final PlayerRepository _playerRepository;
@@ -67,6 +69,7 @@ final class StartLevelUseCase {
     required this._locationRepository,
     required this._materialRepository,
     required this._mushroomFarmRepository,
+    required this._myceliumRepository,
     required this._pickupRepository,
     required this._mealRepository,
     required this._playerRepository,
@@ -109,6 +112,7 @@ final class StartLevelUseCase {
     _fridgeRepository.restore(save.fridge);
     _gardenBedRepository.restore(save.gardenBed);
     _mushroomFarmRepository.restore(save.mushroomFarm);
+    _myceliumRepository.restore(save.myceliumPatch);
     _mealRepository.restore(save.meals);
     _locationRepository.setLocation(save.location);
   }
@@ -137,6 +141,7 @@ final class StartLevelUseCase {
     _mealRepository.reset();
     _gardenBedRepository.restore(carryOver.gardenBed);
     _mushroomFarmRepository.restore(carryOver.mushroomFarm);
+    _myceliumRepository.reset();
     _locationRepository.setLocation(.house);
   }
 

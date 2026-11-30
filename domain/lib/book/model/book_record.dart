@@ -16,4 +16,5 @@ enum BookRecord {
   ash,
   lye,
   soap,
+  myceliumBlock,
 }

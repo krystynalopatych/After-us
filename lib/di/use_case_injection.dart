@@ -16,6 +16,7 @@ import 'package:domain/inventory/use_case/water_bottles_use_case.dart';
 import 'package:domain/location/use_case/travel_use_case.dart';
 import 'package:domain/mushroom/use_case/soak_cardboard_use_case.dart';
 import 'package:domain/mushroom/use_case/use_mushroom_farm_use_case.dart';
+import 'package:domain/mycelium/use_case/collect_mycelium_block_use_case.dart';
 import 'package:domain/pickup/use_case/keep_pickup_use_case.dart';
 import 'package:domain/pickup/use_case/location_pickups_use_case.dart';
 import 'package:domain/pickup/use_case/throw_pickup_use_case.dart';
@@ -72,6 +73,14 @@ void registerUseCases() {
       ),
     )
     ..registerFactory(
+      () => CollectMyceliumBlockUseCase(
+        feedbackRepository: diContainer.get(),
+        inventoryRepository: diContainer.get(),
+        myceliumRepository: diContainer.get(),
+        soundRepository: diContainer.get(),
+      ),
+    )
+    ..registerFactory(
       () => CompleteLevelUseCase(
         carryOverRepository: diContainer.get(),
         constructionRepository: diContainer.get(),
@@ -123,6 +132,7 @@ void registerUseCases() {
         heroReactionRepository: diContainer.get(),
         inventoryRepository: diContainer.get(),
         materialRepository: diContainer.get(),
+        myceliumRepository: diContainer.get(),
         playerRepository: diContainer.get(),
         selectionRepository: diContainer.get(),
         soundRepository: diContainer.get(),
@@ -226,6 +236,7 @@ void registerUseCases() {
         feedbackRepository: diContainer.get(),
         gardenBedRepository: diContainer.get(),
         mushroomFarmRepository: diContainer.get(),
+        myceliumRepository: diContainer.get(),
         heroReactionRepository: diContainer.get(),
         playerRepository: diContainer.get(),
         pollutionRepository: diContainer.get(),
@@ -279,6 +290,7 @@ void registerUseCases() {
         locationRepository: diContainer.get(),
         materialRepository: diContainer.get(),
         mushroomFarmRepository: diContainer.get(),
+        myceliumRepository: diContainer.get(),
         mealRepository: diContainer.get(),
         pickupRepository: diContainer.get(),
         playerRepository: diContainer.get(),
@@ -339,6 +351,7 @@ void registerUseCases() {
         locationRepository: diContainer.get(),
         materialRepository: diContainer.get(),
         mushroomFarmRepository: diContainer.get(),
+        myceliumRepository: diContainer.get(),
         mealRepository: diContainer.get(),
         pickupRepository: diContainer.get(),
         playerRepository: diContainer.get(),

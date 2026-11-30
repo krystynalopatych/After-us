@@ -15,6 +15,7 @@ import 'package:data/inventory/repository/inventory_repository_impl.dart';
 import 'package:data/location/repository/location_repository_impl.dart';
 import 'package:data/material/repository/material_repository_impl.dart';
 import 'package:data/mushroom/repository/mushroom_farm_repository_impl.dart';
+import 'package:data/mycelium/repository/mycelium_repository_impl.dart';
 import 'package:data/pickup/repository/pickup_repository_impl.dart';
 import 'package:data/pickup/repository/pickup_hint_repository_impl.dart';
 import 'package:data/player/repository/meal_repository_impl.dart';
@@ -49,6 +50,7 @@ import 'package:domain/inventory/repository/inventory_repository.dart';
 import 'package:domain/location/repository/location_repository.dart';
 import 'package:domain/material/repository/material_repository.dart';
 import 'package:domain/mushroom/repository/mushroom_farm_repository.dart';
+import 'package:domain/mycelium/repository/mycelium_repository.dart';
 import 'package:domain/pickup/repository/pickup_hint_repository.dart';
 import 'package:domain/pickup/repository/pickup_repository.dart';
 import 'package:domain/player/repository/meal_repository.dart';
@@ -93,6 +95,7 @@ void registerDependencies() {
     ..registerSingleton<MaterialRepository>(MaterialRepositoryImpl())
     ..registerSingleton<MealRepository>(MealRepositoryImpl())
     ..registerSingleton<MushroomFarmRepository>(MushroomFarmRepositoryImpl())
+    ..registerSingleton<MyceliumRepository>(MyceliumRepositoryImpl())
     ..registerSingleton<PickupHintRepository>(PickupHintRepositoryImpl())
     ..registerSingleton<PickupRepository>(PickupRepositoryImpl())
     ..registerSingleton<PlayerRepository>(PlayerRepositoryImpl())

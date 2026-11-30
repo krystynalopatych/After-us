@@ -7,6 +7,7 @@ import 'package:domain/inventory/model/inventory_stack.dart';
 import 'package:domain/location/model/game_location.dart';
 import 'package:domain/material/model/material_stock.dart';
 import 'package:domain/mushroom/model/mushroom_farm.dart';
+import 'package:domain/mycelium/model/mycelium_patch.dart';
 import 'package:domain/pickup/model/pickup.dart';
 import 'package:domain/player/model/meals_eaten.dart';
 import 'package:domain/player/model/player_stats.dart';
@@ -36,6 +37,7 @@ final class GameSave extends Equatable {
   final Fridge fridge;
   final GardenBed gardenBed;
   final MushroomFarm mushroomFarm;
+  final MyceliumPatch myceliumPatch;
 
   const GameSave({
     required this.level,
@@ -56,6 +58,7 @@ final class GameSave extends Equatable {
     this.fridge = const .empty(),
     this.gardenBed = const .none(),
     this.mushroomFarm = const .none(),
+    this.myceliumPatch = const .empty(),
   });
 
   GameSave copyWith({
@@ -77,6 +80,7 @@ final class GameSave extends Equatable {
     Fridge? fridge,
     GardenBed? gardenBed,
     MushroomFarm? mushroomFarm,
+    MyceliumPatch? myceliumPatch,
   }) => GameSave(
     level: level ?? this.level,
     location: location ?? this.location,
@@ -96,6 +100,7 @@ final class GameSave extends Equatable {
     fridge: fridge ?? this.fridge,
     gardenBed: gardenBed ?? this.gardenBed,
     mushroomFarm: mushroomFarm ?? this.mushroomFarm,
+    myceliumPatch: myceliumPatch ?? this.myceliumPatch,
   );
 
   @override
@@ -118,5 +123,6 @@ final class GameSave extends Equatable {
     fridge,
     gardenBed,
     mushroomFarm,
+    myceliumPatch,
   ];
 }
