@@ -51,6 +51,10 @@ class $ResourcesAssetsImagesGen {
   AssetGenImage get imgAshes =>
       const AssetGenImage('resources/assets/images/img_ashes.webp');
 
+  /// File path: resources/assets/images/img_bad_water_filter.webp
+  AssetGenImage get imgBadWaterFilter =>
+      const AssetGenImage('resources/assets/images/img_bad_water_filter.webp');
+
   /// File path: resources/assets/images/img_berries.webp
   AssetGenImage get imgBerries =>
       const AssetGenImage('resources/assets/images/img_berries.webp');
@@ -190,9 +194,13 @@ class $ResourcesAssetsImagesGen {
   AssetGenImage get imgDoneIcon =>
       const AssetGenImage('resources/assets/images/img_done_icon.webp');
 
-  /// File path: resources/assets/images/img_eco_brickc.webp
-  AssetGenImage get imgEcoBrickc =>
-      const AssetGenImage('resources/assets/images/img_eco_brickc.webp');
+  /// File path: resources/assets/images/img_eco_brick.webp
+  AssetGenImage get imgEcoBrick =>
+      const AssetGenImage('resources/assets/images/img_eco_brick.webp');
+
+  /// File path: resources/assets/images/img_eco_shelter.webp
+  AssetGenImage get imgEcoShelter =>
+      const AssetGenImage('resources/assets/images/img_eco_shelter.webp');
 
   /// File path: resources/assets/images/img_exit_icon.webp
   AssetGenImage get imgExitIcon =>
@@ -201,6 +209,10 @@ class $ResourcesAssetsImagesGen {
   /// File path: resources/assets/images/img_fabric.webp
   AssetGenImage get imgFabric =>
       const AssetGenImage('resources/assets/images/img_fabric.webp');
+
+  /// File path: resources/assets/images/img_fail_final_screen.webp
+  AssetGenImage get imgFailFinalScreen =>
+      const AssetGenImage('resources/assets/images/img_fail_final_screen.webp');
 
   /// File path: resources/assets/images/img_filter_refresher.webp
   AssetGenImage get imgFilterRefresher =>
@@ -213,6 +225,10 @@ class $ResourcesAssetsImagesGen {
   /// File path: resources/assets/images/img_forest_icon.webp
   AssetGenImage get imgForestIcon =>
       const AssetGenImage('resources/assets/images/img_forest_icon.webp');
+
+  /// File path: resources/assets/images/img_forest_polluted.webp
+  AssetGenImage get imgForestPolluted =>
+      const AssetGenImage('resources/assets/images/img_forest_polluted.webp');
 
   /// File path: resources/assets/images/img_forest_rectangle.webp
   AssetGenImage get imgForestRectangle =>
@@ -276,6 +292,10 @@ class $ResourcesAssetsImagesGen {
   /// File path: resources/assets/images/img_house.webp
   AssetGenImage get imgHouse =>
       const AssetGenImage('resources/assets/images/img_house.webp');
+
+  /// File path: resources/assets/images/img_house_polluted.webp
+  AssetGenImage get imgHousePolluted =>
+      const AssetGenImage('resources/assets/images/img_house_polluted.webp');
 
   /// File path: resources/assets/images/img_house_rectangle.webp
   AssetGenImage get imgHouseRectangle =>
@@ -361,6 +381,10 @@ class $ResourcesAssetsImagesGen {
   /// File path: resources/assets/images/img_metal.webp
   AssetGenImage get imgMetal =>
       const AssetGenImage('resources/assets/images/img_metal.webp');
+
+  /// File path: resources/assets/images/img_micelium_block.webp
+  AssetGenImage get imgMiceliumBlock =>
+      const AssetGenImage('resources/assets/images/img_micelium_block.webp');
 
   /// File path: resources/assets/images/img_micelium_roof.webp
   AssetGenImage get imgMiceliumRoof =>
@@ -534,6 +558,10 @@ class $ResourcesAssetsImagesGen {
   AssetGenImage get imgWetCardboard =>
       const AssetGenImage('resources/assets/images/img_wet_cardboard.webp');
 
+  /// File path: resources/assets/images/img_win_final_screen.webp
+  AssetGenImage get imgWinFinalScreen =>
+      const AssetGenImage('resources/assets/images/img_win_final_screen.webp');
+
   /// File path: resources/assets/images/img_wood.webp
   AssetGenImage get imgWood =>
       const AssetGenImage('resources/assets/images/img_wood.webp');
@@ -553,6 +581,7 @@ class $ResourcesAssetsImagesGen {
     imgAbandonnedStore,
     imgAnswerBlock,
     imgAshes,
+    imgBadWaterFilter,
     imgBerries,
     imgBoiledPotato,
     imgBoiledWater,
@@ -587,12 +616,15 @@ class $ResourcesAssetsImagesGen {
     imgCraftingProcess,
     imgDialogue,
     imgDoneIcon,
-    imgEcoBrickc,
+    imgEcoBrick,
+    imgEcoShelter,
     imgExitIcon,
     imgFabric,
+    imgFailFinalScreen,
     imgFilterRefresher,
     imgFireStack,
     imgForestIcon,
+    imgForestPolluted,
     imgForestRectangle,
     imgFreezerGorshok,
     imgFreezerGorshokSlots,
@@ -608,6 +640,7 @@ class $ResourcesAssetsImagesGen {
     imgHole,
     imgHomeIcon,
     imgHouse,
+    imgHousePolluted,
     imgHouseRectangle,
     imgInventory12,
     imgKamysh,
@@ -628,6 +661,7 @@ class $ResourcesAssetsImagesGen {
     imgMapIconPixel,
     imgMessageBlock,
     imgMetal,
+    imgMiceliumBlock,
     imgMiceliumRoof,
     imgMiceliy,
     imgMoon,
@@ -670,6 +704,7 @@ class $ResourcesAssetsImagesGen {
     imgTimeSpeed,
     imgWaterSodis,
     imgWetCardboard,
+    imgWinFinalScreen,
     imgWood,
     imgZapyska,
     imgZapyskaStory,
