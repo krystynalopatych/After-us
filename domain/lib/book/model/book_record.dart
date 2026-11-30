@@ -17,4 +17,5 @@ enum BookRecord {
   lye,
   soap,
   myceliumBlock,
+  filterCleaning,
 }

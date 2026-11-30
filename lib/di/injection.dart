@@ -35,6 +35,7 @@ import 'package:data/station/repository/workbench_repository_impl.dart';
 import 'package:data/sun_spot/repository/sun_spot_repository_impl.dart';
 import 'package:data/time_speed/repository/time_speed_repository_impl.dart';
 import 'package:data/time_speed/repository/time_speed_ticker_repository_impl.dart';
+import 'package:data/water_filter/repository/water_filter_repository_impl.dart';
 import 'package:domain/app/repository/app_repository.dart';
 import 'package:domain/book/repository/book_repository.dart';
 import 'package:domain/character/repository/character_repository.dart';
@@ -71,6 +72,7 @@ import 'package:domain/station/repository/station_repository.dart';
 import 'package:domain/station/repository/workbench_repository.dart';
 import 'package:domain/sun_spot/repository/sun_spot_repository.dart';
 import 'package:domain/time_speed/repository/time_speed_repository.dart';
+import 'package:domain/water_filter/repository/water_filter_repository.dart';
 import 'package:presentation/di/di_container.dart';
 import 'package:presentation/feature/app/bloc/app_bloc.dart';
 
@@ -114,6 +116,7 @@ void registerDependencies() {
     ..registerSingleton<SunSpotRepository>(SunSpotRepositoryImpl())
     ..registerSingleton<TickerRepository>(TimeSpeedTickerRepositoryImpl(timeSpeedRepository))
     ..registerSingleton<TimeSpeedRepository>(timeSpeedRepository)
+    ..registerSingleton<WaterFilterRepository>(WaterFilterRepositoryImpl())
     ..registerSingleton<WorkbenchRepository>(WorkbenchRepositoryImpl());
   registerUseCases();
 }

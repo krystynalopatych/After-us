@@ -94,6 +94,7 @@ enum InventoryItem {
   cookingPot,
   rocketStove,
   waterFilter,
+  cloggedWaterFilter,
   clayFridge,
   gardenBed,
   greenhouse,

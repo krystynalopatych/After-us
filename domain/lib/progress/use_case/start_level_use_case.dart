@@ -28,6 +28,7 @@ import 'package:domain/station/repository/fire_repository.dart';
 import 'package:domain/station/repository/station_repository.dart';
 import 'package:domain/station/repository/workbench_repository.dart';
 import 'package:domain/sun_spot/repository/sun_spot_repository.dart';
+import 'package:domain/water_filter/repository/water_filter_repository.dart';
 
 final class StartLevelUseCase {
   final CarryOverRepository _carryOverRepository;
@@ -56,6 +57,7 @@ final class StartLevelUseCase {
   final SoundRepository _soundRepository;
   final StationRepository _stationRepository;
   final SunSpotRepository _sunSpotRepository;
+  final WaterFilterRepository _waterFilterRepository;
   final WorkbenchRepository _workbenchRepository;
 
   const StartLevelUseCase({
@@ -85,6 +87,7 @@ final class StartLevelUseCase {
     required this._soundRepository,
     required this._stationRepository,
     required this._sunSpotRepository,
+    required this._waterFilterRepository,
     required this._workbenchRepository,
   });
 
@@ -121,6 +124,7 @@ final class StartLevelUseCase {
     _myceliumRepository.restore(save.myceliumPatch);
     _shelterRepository.restore(save.shelters);
     _goalCountRepository.restore(save.goalCounts);
+    _waterFilterRepository.restore(save.filterBottles);
     _mealRepository.restore(save.meals);
     _locationRepository.setLocation(save.location);
   }
@@ -152,6 +156,7 @@ final class StartLevelUseCase {
     _myceliumRepository.reset();
     _shelterRepository.reset();
     _goalCountRepository.reset();
+    _waterFilterRepository.reset();
     _locationRepository.setLocation(.house);
   }
 

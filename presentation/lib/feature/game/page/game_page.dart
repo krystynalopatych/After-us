@@ -50,7 +50,7 @@ class GamePage extends StatefulWidget {
     required GameLevel level,
     required VoidCallback onRetry,
   }) => BlocProvider(
-    create: (_) => GameBloc()..add(const GameStarted()),
+    create: (_) => GameBloc(level: level)..add(const GameStarted()),
     child: GamePage._(
       level: level,
       onRetry: onRetry,
@@ -274,6 +274,7 @@ class _GamePageState extends State<GamePage> {
                 Positioned.fill(
                   child: WaterChoicePage.withBloc(
                     water: water,
+                    level: widget.level,
                     onClose: () => _bloc.add(const GameWaterChoiceClosed()),
                   ),
                 ),

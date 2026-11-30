@@ -53,6 +53,7 @@ void main() {
       soundRepository: deps.sound,
       stationRepository: deps.station,
       sunSpotRepository: deps.sunSpot,
+      waterFilterRepository: deps.waterFilter,
     );
     saveGame = SaveGameUseCase(
       campfireRepository: deps.campfire,
@@ -75,6 +76,7 @@ void main() {
       shelterRepository: deps.shelter,
       stationRepository: deps.station,
       sunSpotRepository: deps.sunSpot,
+      waterFilterRepository: deps.waterFilter,
     );
   });
 

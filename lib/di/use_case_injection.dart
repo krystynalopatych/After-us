@@ -164,11 +164,14 @@ void registerUseCases() {
     )
     ..registerFactory(
       () => FillBottleUseCase(
+        dialogueRepository: diContainer.get(),
         feedbackRepository: diContainer.get(),
+        heroReactionRepository: diContainer.get(),
         inventoryRepository: diContainer.get(),
         materialRepository: diContainer.get(),
         selectionRepository: diContainer.get(),
         soundRepository: diContainer.get(),
+        waterFilterRepository: diContainer.get(),
       ),
     )
     ..registerFactory(
@@ -314,6 +317,7 @@ void registerUseCases() {
         shelterRepository: diContainer.get(),
         stationRepository: diContainer.get(),
         sunSpotRepository: diContainer.get(),
+        waterFilterRepository: diContainer.get(),
       ),
     )
     ..registerFactory(
@@ -379,6 +383,7 @@ void registerUseCases() {
         soundRepository: diContainer.get(),
         stationRepository: diContainer.get(),
         sunSpotRepository: diContainer.get(),
+        waterFilterRepository: diContainer.get(),
         workbenchRepository: diContainer.get(),
       ),
     )

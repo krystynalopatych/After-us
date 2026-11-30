@@ -26,6 +26,10 @@ final class CraftUseCase {
   static const _chlorineIngredients = {GameMaterial.chlorine: 1};
   static const _chlorinatedWater = 3;
   static const _myceliumIngredients = {GameMaterial.cardboard: 1};
+  static const _filterCleaningIngredients = {
+    GameMaterial.sand: 1,
+    GameMaterial.charcoal: 1,
+  };
   static const _moserLampIngredients = {
     GameMaterial.plastic: 1,
     GameMaterial.chlorine: 1,
@@ -83,6 +87,12 @@ final class CraftUseCase {
                 _myceliumIngredients,
               ) =>
         _plantMycelium(),
+      [InventoryItem.cloggedWaterFilter]
+          when _isExactly(
+            materials,
+            _filterCleaningIngredients,
+          ) =>
+        _cleanFilter(),
       _ when materials.keys.length == 1 && materials.keys.single == GameMaterial.cardboard => _soakCardboard(
         materials[GameMaterial.cardboard] ?? 0,
         items,
@@ -245,6 +255,21 @@ final class CraftUseCase {
     _show(
       const FeedbackMessage(
         text: 'A mycelium block started to grow near the house',
+        mood: .happy,
+      ),
+    );
+    return true;
+  }
+
+  bool _cleanFilter() {
+    if (!_inventoryRepository.add(.waterFilter)) {
+      _show(const FeedbackMessage(text: 'Your inventory is full'));
+      return false;
+    }
+    _bookRepository.write(.filterCleaning);
+    _show(
+      const FeedbackMessage(
+        text: 'You cleaned the water filter with fresh sand and charcoal',
         mood: .happy,
       ),
     );

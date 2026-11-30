@@ -74,6 +74,7 @@ final class SpoilFoodUseCase {
     .cookingPot ||
     .rocketStove ||
     .waterFilter ||
+    .cloggedWaterFilter ||
     .clayFridge ||
     .gardenBed ||
     .greenhouse ||

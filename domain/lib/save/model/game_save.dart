@@ -42,6 +42,7 @@ final class GameSave extends Equatable {
   final MyceliumPatch myceliumPatch;
   final List<Shelter> shelters;
   final Map<CountedGoal, int> goalCounts;
+  final int filterBottles;
 
   const GameSave({
     required this.level,
@@ -65,6 +66,7 @@ final class GameSave extends Equatable {
     this.myceliumPatch = const .empty(),
     this.shelters = const [Shelter.empty(), Shelter.empty()],
     this.goalCounts = const {},
+    this.filterBottles = 0,
   });
 
   GameSave copyWith({
@@ -89,6 +91,7 @@ final class GameSave extends Equatable {
     MyceliumPatch? myceliumPatch,
     List<Shelter>? shelters,
     Map<CountedGoal, int>? goalCounts,
+    int? filterBottles,
   }) => GameSave(
     level: level ?? this.level,
     location: location ?? this.location,
@@ -111,6 +114,7 @@ final class GameSave extends Equatable {
     myceliumPatch: myceliumPatch ?? this.myceliumPatch,
     shelters: shelters ?? this.shelters,
     goalCounts: goalCounts ?? this.goalCounts,
+    filterBottles: filterBottles ?? this.filterBottles,
   );
 
   @override
@@ -136,5 +140,6 @@ final class GameSave extends Equatable {
     myceliumPatch,
     shelters,
     goalCounts,
+    filterBottles,
   ];
 }

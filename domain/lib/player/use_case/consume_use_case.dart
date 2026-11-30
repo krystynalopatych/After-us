@@ -201,6 +201,7 @@ final class ConsumeUseCase {
     .cookingPot => 'a cooking pot',
     .rocketStove => 'a rocket stove',
     .waterFilter => 'a water filter',
+    .cloggedWaterFilter => 'a clogged water filter',
     .clayFridge => 'a clay fridge',
     .gardenBed => 'a garden bed',
     .greenhouse => 'a greenhouse',

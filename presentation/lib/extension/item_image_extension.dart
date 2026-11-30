@@ -29,6 +29,7 @@ extension InventoryItemImageExtension on InventoryItem {
       .cookingPot => images.imgCookingPot,
       .rocketStove => images.imgRocketFire,
       .waterFilter => images.imgFullWaterFilter,
+      .cloggedWaterFilter => images.imgBadWaterFilter,
       .clayFridge => images.imgFreezerGorshok,
       .gardenBed => images.imgGryadka,
       .greenhouse => images.imgGreenhouse,

@@ -20,6 +20,7 @@ import 'package:domain/shelter/repository/shelter_repository.dart';
 import 'package:domain/station/repository/campfire_repository.dart';
 import 'package:domain/station/repository/station_repository.dart';
 import 'package:domain/sun_spot/repository/sun_spot_repository.dart';
+import 'package:domain/water_filter/repository/water_filter_repository.dart';
 
 final class SaveGameUseCase {
   final CampfireRepository _campfireRepository;
@@ -42,6 +43,7 @@ final class SaveGameUseCase {
   final ShelterRepository _shelterRepository;
   final StationRepository _stationRepository;
   final SunSpotRepository _sunSpotRepository;
+  final WaterFilterRepository _waterFilterRepository;
 
   const SaveGameUseCase({
     required this._campfireRepository,
@@ -64,6 +66,7 @@ final class SaveGameUseCase {
     required this._shelterRepository,
     required this._stationRepository,
     required this._sunSpotRepository,
+    required this._waterFilterRepository,
   });
 
   void call(GameLevel level) => _saveRepository.addSave(
@@ -88,6 +91,7 @@ final class SaveGameUseCase {
       myceliumPatch: _myceliumRepository.patch,
       shelters: _shelterRepository.shelters,
       goalCounts: _goalCountRepository.counts,
+      filterBottles: _waterFilterRepository.bottles,
       meals: _mealRepository.meals,
     ),
   );

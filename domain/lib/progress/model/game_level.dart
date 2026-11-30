@@ -52,6 +52,8 @@ enum GameLevel {
 
   bool get hasAsh => this == level3;
 
+  bool get hasCloggingFilter => this == level3;
+
   GameLevel? get next => index + 1 < values.length ? values[index + 1] : null;
 
   bool get isFinal => next == null;

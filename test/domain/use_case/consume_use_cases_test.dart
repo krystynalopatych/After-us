@@ -10,6 +10,7 @@ import 'package:data/player/repository/meal_repository_impl.dart';
 import 'package:data/player/repository/player_repository_impl.dart';
 import 'package:data/pollution/repository/pollution_repository_impl.dart';
 import 'package:data/selection/repository/selection_repository_impl.dart';
+import 'package:data/water_filter/repository/water_filter_repository_impl.dart';
 import 'package:domain/day/model/game_day.dart';
 import 'package:domain/dialogue/model/hero_reaction.dart';
 import 'package:domain/feedback/model/feedback_message.dart';
@@ -416,11 +417,14 @@ void main() {
 
       setUp(
         () => fill = FillBottleUseCase(
+          dialogueRepository: dialogue,
           feedbackRepository: feedback,
+          heroReactionRepository: heroReaction,
           inventoryRepository: inventory,
           materialRepository: material,
           selectionRepository: selection,
           soundRepository: sound,
+          waterFilterRepository: WaterFilterRepositoryImpl(),
         ),
       );
 
@@ -431,6 +435,7 @@ void main() {
             fill(
               .sodis,
               .lake,
+              .level1,
             ),
             isFalse,
           );
@@ -438,6 +443,7 @@ void main() {
             fill(
               .plastic,
               .lake,
+              .level1,
             ),
             isFalse,
           );
@@ -460,6 +466,7 @@ void main() {
             fill(
               .sodis,
               .lake,
+              .level1,
             ),
             isTrue,
           );
@@ -467,6 +474,7 @@ void main() {
             fill(
               .sodis,
               .lake,
+              .level1,
             ),
             isFalse,
           );
@@ -503,6 +511,7 @@ void main() {
             fill(
               .plastic,
               .lake,
+              .level1,
             ),
             isTrue,
           );
@@ -528,6 +537,7 @@ void main() {
           fill(
             .plastic,
             .lake,
+            .level1,
           );
 
           expect(
@@ -550,10 +560,12 @@ void main() {
           fill(
             .sodis,
             .strained,
+            .level1,
           );
           fill(
             .plastic,
             .filtered,
+            .level1,
           );
 
           expect(
@@ -579,6 +591,7 @@ void main() {
             fill(
               .plastic,
               .lake,
+              .level1,
             ),
             isFalse,
           );

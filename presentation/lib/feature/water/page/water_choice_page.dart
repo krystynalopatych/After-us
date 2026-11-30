@@ -1,5 +1,6 @@
 import 'package:domain/inventory/model/water_bottle.dart';
 import 'package:domain/inventory/model/water_kind.dart';
+import 'package:domain/progress/model/game_level.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:presentation/design/design_src.dart';
@@ -13,9 +14,10 @@ class WaterChoicePage extends StatefulWidget {
 
   static Widget withBloc({
     required WaterKind water,
+    required GameLevel level,
     required VoidCallback onClose,
   }) => BlocProvider(
-    create: (_) => WaterChoiceBloc()..add(WaterChoiceStarted(water)),
+    create: (_) => WaterChoiceBloc(level: level)..add(WaterChoiceStarted(water)),
     child: WaterChoicePage._(onClose: onClose),
   );
 

@@ -341,6 +341,7 @@ void main() {
             fill(
               .sodis,
               .lake,
+              .level1,
             ),
             isFalse,
           );
@@ -354,6 +355,7 @@ void main() {
             fill(
               .sodis,
               .lake,
+              .level1,
             ),
             isTrue,
           );
