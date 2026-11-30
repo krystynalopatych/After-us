@@ -48,7 +48,9 @@ void main() {
   void reachGoals() {
     deps.goalCount
       ..add(.shelter)
-      ..add(.shelter);
+      ..add(.shelter)
+      ..add(.lamp)
+      ..add(.lamp);
     for (var i = 0; i < 3; i++) {
       deps.goalCount.add(.soap);
     }
@@ -81,23 +83,27 @@ void main() {
         () {
           expect(
             GameLevel.level3.countedGoals,
-            const {CountedGoal.shelter: 2, CountedGoal.soap: 3},
+            const {CountedGoal.shelter: 2, CountedGoal.lamp: 2, CountedGoal.soap: 3},
           );
           expect(
             GameLevel.level3.isComplete(
               const {},
-              const {CountedGoal.shelter: 2, CountedGoal.soap: 2},
+              const {CountedGoal.shelter: 2, CountedGoal.lamp: 2, CountedGoal.soap: 2},
             ),
             isFalse,
           );
           expect(
-            GameLevel.level3.missingCountedGoals(const {CountedGoal.shelter: 2, CountedGoal.soap: 2}),
+            GameLevel.level3.missingCountedGoals(const {
+              CountedGoal.shelter: 2,
+              CountedGoal.lamp: 2,
+              CountedGoal.soap: 2,
+            }),
             const [CountedGoal.soap],
           );
           expect(
             GameLevel.level3.isComplete(
               const {},
-              const {CountedGoal.shelter: 2, CountedGoal.soap: 4},
+              const {CountedGoal.shelter: 2, CountedGoal.lamp: 2, CountedGoal.soap: 4},
             ),
             isTrue,
           );
@@ -128,19 +134,27 @@ void main() {
       );
 
       test(
-        'a shelter counts once when its lamp goes in',
+        'a shelter counts once its roof is on and the lamp counts once it goes in',
         () {
-          deps.shelter.restore(const [Shelter(parts: 5), Shelter.empty()]);
-          deps.inventory.add(.moserLamp);
-          deps.selection.selectSlot(deps.inventory.stacks.indexWhere((stack) => stack.item == InventoryItem.moserLamp));
           final build = diContainer.get<BuildShelterUseCase>();
+          void selectAndBuild(InventoryItem item) {
+            deps.inventory.add(item);
+            deps.selection.selectSlot(deps.inventory.stacks.indexWhere((stack) => stack.item == item));
+            build(0);
+          }
 
-          build(0);
-          build(0);
-
+          deps.shelter.restore(const [Shelter(parts: 4), Shelter.empty()]);
+          selectAndBuild(.myceliumBlock);
           expect(
             deps.goalCount.counts,
             const {CountedGoal.shelter: 1},
+          );
+
+          selectAndBuild(.moserLamp);
+          build(0);
+          expect(
+            deps.goalCount.counts,
+            const {CountedGoal.shelter: 1, CountedGoal.lamp: 1},
           );
         },
       );
@@ -164,11 +178,14 @@ void main() {
       );
 
       test(
-        'has no time left when a counter is short',
+        'has no time left when one lamp is missing',
         () {
           deps.goalCount
             ..add(.shelter)
             ..add(.shelter)
+            ..add(.lamp)
+            ..add(.soap)
+            ..add(.soap)
             ..add(.soap);
           finishLastDay();
 

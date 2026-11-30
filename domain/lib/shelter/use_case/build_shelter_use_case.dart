@@ -42,8 +42,13 @@ final class BuildShelterUseCase {
     final isLastOfStack = stack?.count == 1;
     _inventoryRepository.takeAt(slot);
     _shelterRepository.addPart(site);
-    if (_shelterRepository.shelters[site].isBuilt) {
-      _goalCountRepository.add(.shelter);
+    switch (_shelterRepository.shelters[site]) {
+      case Shelter(isBuilt: true):
+        _goalCountRepository.add(.lamp);
+      case Shelter(hasRoof: true):
+        _goalCountRepository.add(.shelter);
+      case _:
+        break;
     }
     if (isLastOfStack) {
       _selectionRepository.reset();
@@ -69,8 +74,8 @@ final class BuildShelterUseCase {
   }
 
   static String _built(Shelter shelter) => switch (shelter) {
-    Shelter(isBuilt: true) => 'The shelter is ready',
-    Shelter(hasRoof: true, layerParts: 0) => 'The mycelium roof is on Now hang a Moser lamp',
+    Shelter(isBuilt: true) => 'The Moser lamp lights up the shelter',
+    Shelter(hasRoof: true, layerParts: 0) => 'The shelter is built Now hang a Moser lamp',
     Shelter(hasWalls: true, layerParts: 0) => 'The eco-brick walls are up Now a mycelium roof',
     Shelter(hasWalls: true) => 'You put a mycelium block ${shelter.layerParts}/${shelter.layerPartsNeeded}',
     _ => 'You put an eco-brick ${shelter.layerParts}/${shelter.layerPartsNeeded}',

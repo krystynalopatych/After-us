@@ -135,8 +135,8 @@ void main() {
               'You put an eco-brick 2/3',
               'The eco-brick walls are up Now a mycelium roof',
               'You put a mycelium block 1/2',
-              'The mycelium roof is on Now hang a Moser lamp',
-              'The shelter is ready',
+              'The shelter is built Now hang a Moser lamp',
+              'The Moser lamp lights up the shelter',
             ],
           );
         },

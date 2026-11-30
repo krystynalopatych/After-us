@@ -107,7 +107,7 @@ void main() {
         levelResult.result(.level3),
         const LevelResult(
           outcome: .noTimeLeft,
-          missingCountedGoals: [CountedGoal.shelter],
+          missingCountedGoals: [CountedGoal.shelter, CountedGoal.lamp],
         ),
       );
     },

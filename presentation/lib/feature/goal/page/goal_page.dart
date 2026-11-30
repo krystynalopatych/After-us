@@ -107,6 +107,7 @@ class _GoalPageState extends State<GoalPage> {
 
   static String _title(CountedGoal goal) => switch (goal) {
     .shelter => 'Shelter',
+    .lamp => 'Lamp',
     .soap => 'Soap',
   };
 }

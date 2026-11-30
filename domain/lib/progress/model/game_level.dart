@@ -27,6 +27,7 @@ enum GameLevel {
     goals: {},
     countedGoals: {
       .shelter: 2,
+      .lamp: 2,
       .soap: 3,
     },
   );
