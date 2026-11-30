@@ -17,6 +17,11 @@ enum CampfireFuel {
     material: .cardboard,
     isPolluting: true,
     burnReaction: .cardboardBurned,
+  ),
+  oil(
+    material: .oil,
+    isPolluting: true,
+    burnReaction: .oilBurned,
   );
 
   final GameMaterial material;

@@ -1,6 +1,9 @@
 import 'package:domain/book/model/book_record.dart';
 import 'package:domain/book/repository/book_repository.dart';
 import 'package:domain/construction/repository/construction_repository.dart';
+import 'package:domain/dialogue/model/hero_reaction.dart';
+import 'package:domain/dialogue/repository/dialogue_repository.dart';
+import 'package:domain/dialogue/repository/hero_reaction_repository.dart';
 import 'package:domain/feedback/model/feedback_message.dart';
 import 'package:domain/feedback/repository/feedback_repository.dart';
 import 'package:domain/inventory/model/inventory_item.dart';
@@ -19,6 +22,8 @@ final class CraftUseCase {
   static const _cardboardPerWater = 2;
   static const _dismantleHealthPenalty = 10.0;
   static const _lyeIngredients = {GameMaterial.ash: 1};
+  static const _chlorineIngredients = {GameMaterial.chlorine: 1};
+  static const _chlorinatedWater = 3;
   static const _moserLampIngredients = {
     GameMaterial.plastic: 1,
     GameMaterial.chlorine: 1,
@@ -26,7 +31,9 @@ final class CraftUseCase {
 
   final BookRepository _bookRepository;
   final ConstructionRepository _constructionRepository;
+  final DialogueRepository _dialogueRepository;
   final FeedbackRepository _feedbackRepository;
+  final HeroReactionRepository _heroReactionRepository;
   final InventoryRepository _inventoryRepository;
   final MaterialRepository _materialRepository;
   final PlayerRepository _playerRepository;
@@ -37,7 +44,9 @@ final class CraftUseCase {
   const CraftUseCase({
     required this._bookRepository,
     required this._constructionRepository,
+    required this._dialogueRepository,
     required this._feedbackRepository,
+    required this._heroReactionRepository,
     required this._inventoryRepository,
     required this._materialRepository,
     required this._playerRepository,
@@ -79,6 +88,13 @@ final class CraftUseCase {
           record: .lye,
           text: 'You soaked ash in lake water +1 lye',
         ),
+      [final water]
+          when _isExactly(
+                materials,
+                _chlorineIngredients,
+              ) &&
+              water.water == .lake =>
+        _chlorinateWater(water),
       [final water]
           when _isExactly(
                 materials,
@@ -223,11 +239,44 @@ final class CraftUseCase {
     _show(
       const FeedbackMessage(
         text: 'You took the electronics apart +1 metal −10 health',
-        heroLine: 'My hands sting... There was something toxic inside.',
         mood: .sad,
       ),
     );
+    _react(.electronicsDismantled);
     return true;
+  }
+
+  bool _chlorinateWater(InventoryItem water) {
+    if (!_inventoryRepository.exchange(
+      const [],
+      [
+        ...List.filled(
+          _chlorinatedWater,
+          InventoryItem.cleanWater,
+        ),
+        ?water.emptyBottle,
+      ],
+    )) {
+      _show(const FeedbackMessage(text: 'Your inventory is full'));
+      return false;
+    }
+    if (water.container case final container?) {
+      _materialRepository.add(container);
+    }
+    _show(
+      const FeedbackMessage(
+        text: 'You poured chlorine into the water +$_chlorinatedWater clean water',
+        mood: .sad,
+      ),
+    );
+    _react(.chlorineInWater);
+    return true;
+  }
+
+  void _react(HeroReaction reaction) {
+    if (_heroReactionRepository.hear(reaction)) {
+      _dialogueRepository.say(reaction.line);
+    }
   }
 
   bool _withWater(

@@ -117,7 +117,9 @@ void registerUseCases() {
       () => CraftUseCase(
         bookRepository: diContainer.get(),
         constructionRepository: diContainer.get(),
+        dialogueRepository: diContainer.get(),
         feedbackRepository: diContainer.get(),
+        heroReactionRepository: diContainer.get(),
         inventoryRepository: diContainer.get(),
         materialRepository: diContainer.get(),
         playerRepository: diContainer.get(),
@@ -415,7 +417,9 @@ void registerUseCases() {
     )
     ..registerFactory(
       () => WashWithSoapUseCase(
+        dialogueRepository: diContainer.get(),
         feedbackRepository: diContainer.get(),
+        heroReactionRepository: diContainer.get(),
         inventoryRepository: diContainer.get(),
         playerRepository: diContainer.get(),
         selectionRepository: diContainer.get(),

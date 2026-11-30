@@ -5,6 +5,7 @@ import 'package:domain/dialogue/repository/dialogue_repository.dart';
 import 'package:domain/dialogue/repository/hero_reaction_repository.dart';
 import 'package:domain/feedback/model/feedback_message.dart';
 import 'package:domain/feedback/repository/feedback_repository.dart';
+import 'package:domain/inventory/model/inventory_item.dart';
 import 'package:domain/inventory/repository/inventory_repository.dart';
 import 'package:domain/material/repository/material_repository.dart';
 import 'package:domain/pollution/repository/pollution_repository.dart';
@@ -91,6 +92,10 @@ final class CookOnCampfireUseCase {
       _materialRepository.add(.ash);
       _bookRepository.write(.ash);
     }
+    final burntAirPoints = recipe == .burnElectronics ? InventoryItem.electronics.airPoints : 0;
+    if (burntAirPoints > 0) {
+      _pollutionRepository.addAirPoints(burntAirPoints);
+    }
     final isCampfire = station == .campfire;
     final isPolluting = isCampfire && fuel.isPolluting;
     if (isPolluting) {
@@ -122,6 +127,12 @@ final class CookOnCampfireUseCase {
     if (isSmoky) {
       _react(.tooManyFires);
     }
+    if (burntAirPoints > 0) {
+      _react(.electronicsBurned);
+    }
+    if (recipe == .makeSoap) {
+      _react(.soapMade);
+    }
     return true;
   }
 
@@ -148,9 +159,10 @@ final class CookOnCampfireUseCase {
       .makeCharcoal => 'You made charcoal +1 charcoal',
       .fireClayPot => 'You fired a clay pot +1 clay pot',
       .makeSoap => 'You made soap +1 soap',
+      .burnElectronics => 'You burned electronics Air quality −${InventoryItem.electronics.airPoints}',
     };
     final text = hasAsh ? '$made +1 ash' : made;
-    if (isPolluting || isSmoky) {
+    if (isPolluting || isSmoky || recipe == .burnElectronics) {
       return FeedbackMessage(
         text: [
           text,
@@ -172,7 +184,7 @@ final class CookOnCampfireUseCase {
         .boilPotato => 'Potatoes I grew myself. They taste like hope.',
         .makeCharcoal => 'Charcoal... I can use it for the water filter.',
         .fireClayPot => 'A real pot! Two of them and some wet sand make a fridge.',
-        .makeSoap => 'Real soap... Whoever comes here will be able to stay clean.',
+        .makeSoap || .burnElectronics => null,
       },
       mood: .happy,
     );

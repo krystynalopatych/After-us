@@ -76,4 +76,16 @@ enum PickupKind {
     this.item,
     required this.hint,
   });
+
+  String get trashName => material?.name ?? item?.name ?? name;
+
+  int get airPoints => material?.airPoints ?? item?.airPoints ?? 0;
+
+  bool get pollutesWater => material?.pollutesWater ?? item?.pollutesWater ?? false;
+
+  bool get pollutesSoil => material?.pollutesSoil ?? item?.pollutesSoil ?? false;
+
+  bool get isLiquid => material?.isLiquid ?? false;
+
+  bool get isTrash => material != null || item == .electronics;
 }

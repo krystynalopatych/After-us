@@ -33,7 +33,9 @@ void main() {
     craft = CraftUseCase(
       bookRepository: deps.book,
       constructionRepository: deps.construction,
+      dialogueRepository: deps.dialogue,
       feedbackRepository: deps.feedback,
+      heroReactionRepository: deps.heroReaction,
       inventoryRepository: deps.inventory,
       materialRepository: deps.material,
       playerRepository: deps.player,

@@ -180,13 +180,19 @@ class _GamePageState extends State<GamePage> {
                 height: state.location.hasSky ? _locationHeight : _sceneSize.height,
                 child: switch (state.location) {
                   .house => StationPage.withBloc(
-                    background: state.location.background(context),
+                    background: state.location.background(
+                      context,
+                      isSoilPolluted: state.isSoilPolluted,
+                    ),
                     onLocationTap: () => _bloc.add(const GameLocationTapped()),
                     onStationTap: (station) => _bloc.add(GameStationTapped(station)),
                   ),
                   .lake => LakePage.withBloc(onWaterTap: () => _bloc.add(const GameLakeWaterTapped())),
                   .forest || .dump || .store || .garage => BackgroundContainer(
-                    image: state.location.background(context),
+                    image: state.location.background(
+                      context,
+                      isSoilPolluted: state.isSoilPolluted,
+                    ),
                   ),
                 },
               ),

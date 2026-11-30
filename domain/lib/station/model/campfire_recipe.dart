@@ -56,6 +56,10 @@ enum CampfireRecipe {
     input: .lye,
     output: .soap,
     material: .oil,
+  ),
+  burnElectronics(
+    input: .electronics,
+    needsCookingPot: false,
   );
 
   final InventoryItem? input;

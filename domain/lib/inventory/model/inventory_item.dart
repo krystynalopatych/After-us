@@ -98,7 +98,11 @@ enum InventoryItem {
   gardenBed,
   greenhouse,
   wetCardboard,
-  electronics,
+  electronics(
+    airPoints: 5,
+    pollutesWater: true,
+    pollutesSoil: true,
+  ),
   lye,
   soap,
   ecoBrick,
@@ -111,6 +115,9 @@ enum InventoryItem {
   final PollutionZone? zone;
   final WaterKind? water;
   final WaterBottle? bottle;
+  final int airPoints;
+  final bool pollutesWater;
+  final bool pollutesSoil;
 
   const InventoryItem({
     this.hunger = 0,
@@ -119,6 +126,9 @@ enum InventoryItem {
     this.zone,
     this.water,
     this.bottle,
+    this.airPoints = 0,
+    this.pollutesWater = false,
+    this.pollutesSoil = false,
   });
 
   bool get isConsumable => hunger > 0 || thirst > 0;

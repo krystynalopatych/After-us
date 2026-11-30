@@ -4,8 +4,8 @@ import 'package:domain/dialogue/repository/hero_reaction_repository.dart';
 import 'package:domain/feedback/model/feedback_message.dart';
 import 'package:domain/feedback/repository/feedback_repository.dart';
 import 'package:domain/location/model/game_location.dart';
-import 'package:domain/material/model/game_material.dart';
 import 'package:domain/pickup/model/pickup.dart';
+import 'package:domain/pickup/model/pickup_kind.dart';
 import 'package:domain/pickup/repository/pickup_repository.dart';
 import 'package:domain/pollution/repository/pollution_repository.dart';
 
@@ -28,22 +28,27 @@ final class ThrowPickupUseCase {
     Pickup pickup,
     GameLocation target,
   ) {
-    if (pickup.kind.material case final material?) {
+    final kind = pickup.kind;
+    if (kind.isTrash) {
       switch (target) {
-        case .lake when material.pollutesWater:
+        case .lake when kind.pollutesWater:
           _pollutionRepository.polluteWater();
           _react(
             .lakePolluted,
-            'You threw ${material.name} into the lake\nThe water is now polluted',
+            'You ${_verb(kind)} ${kind.trashName} into the lake\nThe water is now polluted',
           );
-        case .forest when material.pollutesSoil:
+        case .forest when kind.pollutesSoil:
           _pollutionRepository.polluteSoil();
+          _react(
+            .soilPolluted,
+            'You ${_verb(kind)} ${kind.trashName} in the forest\nThe soil is now polluted',
+          );
         case .lake || .forest:
           break;
         case .dump || .house || .store || .garage:
-          _pollutionRepository.addAirPoints(material.airPoints);
+          _pollutionRepository.addAirPoints(kind.airPoints);
           _reactToTrash(
-            material,
+            kind,
             target,
           );
       }
@@ -52,15 +57,15 @@ final class ThrowPickupUseCase {
   }
 
   void _reactToTrash(
-    GameMaterial material,
+    PickupKind kind,
     GameLocation target,
   ) {
-    if (material.airPoints == 0) {
+    if (kind.airPoints == 0) {
       return;
     }
     _react(
       .trashDumped,
-      'You threw ${material.name} ${_place(target)} Air quality −${material.airPoints}',
+      'You ${_verb(kind)} ${kind.trashName} ${_place(target)} Air quality −${kind.airPoints}',
     );
   }
 
@@ -79,6 +84,8 @@ final class ThrowPickupUseCase {
     );
     _dialogueRepository.say(reaction.line);
   }
+
+  static String _verb(PickupKind kind) => kind.isLiquid ? 'poured' : 'threw';
 
   static String _place(GameLocation location) => switch (location) {
     .dump => 'at the dump',

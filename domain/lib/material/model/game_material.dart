@@ -18,10 +18,12 @@ enum GameMaterial {
     airPoints: 3,
     pollutesWater: true,
     pollutesSoil: true,
+    isLiquid: true,
   ),
   chlorine(
     pollutesWater: true,
     pollutesSoil: true,
+    isLiquid: true,
   ),
   charcoal,
   compost(airPoints: 0),
@@ -31,10 +33,12 @@ enum GameMaterial {
   final int airPoints;
   final bool pollutesWater;
   final bool pollutesSoil;
+  final bool isLiquid;
 
   const GameMaterial({
     this.airPoints = 1,
     this.pollutesWater = false,
     this.pollutesSoil = false,
+    this.isLiquid = false,
   });
 }

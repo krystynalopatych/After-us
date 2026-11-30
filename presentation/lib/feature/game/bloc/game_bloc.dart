@@ -9,6 +9,7 @@ import 'package:domain/location/model/game_location.dart';
 import 'package:domain/location/repository/location_repository.dart';
 import 'package:domain/location/use_case/travel_use_case.dart';
 import 'package:domain/mushroom/use_case/soak_cardboard_use_case.dart';
+import 'package:domain/pollution/repository/pollution_repository.dart';
 import 'package:domain/soap/use_case/soak_ash_use_case.dart';
 import 'package:domain/station/model/station.dart';
 import 'package:domain/station/use_case/place_station_use_case.dart';
@@ -27,6 +28,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
   final LocationRepository _locationRepository;
   final PauseTimeUseCase _pauseTimeUseCase;
   final PlaceStationUseCase _placeStationUseCase;
+  final PollutionRepository _pollutionRepository;
   final ReadNoteUseCase _readNoteUseCase;
   final ReturnStationItemsUseCase _returnStationItemsUseCase;
   final SoakAshUseCase _soakAshUseCase;
@@ -41,6 +43,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
       _locationRepository = diContainer.get(),
       _pauseTimeUseCase = diContainer.get(),
       _placeStationUseCase = diContainer.get(),
+      _pollutionRepository = diContainer.get(),
       _readNoteUseCase = diContainer.get(),
       _returnStationItemsUseCase = diContainer.get(),
       _soakAshUseCase = diContainer.get(),
@@ -71,11 +74,22 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     GameStarted event,
     Emitter<GameState> emit,
   ) {
-    emit(state.copyWith(location: _locationRepository.location));
-    return emit.forEach(
-      _locationRepository.locationStream,
-      onData: (location) => state.copyWith(location: location),
+    emit(
+      state.copyWith(
+        location: _locationRepository.location,
+        isSoilPolluted: _pollutionRepository.pollution.isSoilPolluted,
+      ),
     );
+    return Future.wait([
+      emit.forEach(
+        _locationRepository.locationStream,
+        onData: (location) => state.copyWith(location: location),
+      ),
+      emit.forEach(
+        _pollutionRepository.pollutionStream,
+        onData: (pollution) => state.copyWith(isSoilPolluted: pollution.isSoilPolluted),
+      ),
+    ]);
   }
 
   void _onLocationSelected(

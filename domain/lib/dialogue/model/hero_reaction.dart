@@ -13,6 +13,13 @@ enum HeroReaction {
   ),
   cardboardBurned(line: "That cardboard could have grown mushrooms... and now it's just smoke."),
   seedsEaten(line: "I shouldn't have... Those seeds could have fed me for days."),
+  soilPolluted(line: 'The ground is turning grey... Nothing good will grow here now.'),
+  oilBurned(line: 'That oil was meant for soap... Now the air stinks of it.'),
+  chlorineInWater(line: 'Clean water, yes... but that chlorine was meant for the lamps.'),
+  electronicsBurned(line: 'That smoke was poison... I should never burn wires.'),
+  electronicsDismantled(line: 'My hands sting... There was something toxic inside.'),
+  soapMade(line: 'Real soap... Whoever comes here will be able to stay clean.'),
+  soapWashed(line: 'Clean at last... I feel like a person again.'),
   level3Intro(
     line: "I'm not the only one left... Whoever wrote that note will need shelter. I can build it from what others threw away.",
   );

@@ -1,4 +1,5 @@
 import 'package:domain/book/model/book_record.dart';
+import 'package:domain/dialogue/model/hero_reaction.dart';
 import 'package:domain/inventory/model/inventory_item.dart';
 import 'package:domain/material/model/game_material.dart';
 import 'package:domain/player/model/player_stats.dart';
@@ -340,6 +341,41 @@ void main() {
           expect(
             deps.inventory.count(InventoryItem.soap),
             0,
+          );
+        },
+      );
+
+      test(
+        'the hero speaks the first time soap is made and the first time it is used',
+        () async {
+          final lines = <String>[];
+          final subscription = deps.dialogue.lineStream.listen(lines.add);
+          addTearDown(subscription.cancel);
+          final cook = diContainer.get<CookOnCampfireUseCase>();
+          final wash = diContainer.get<WashWithSoapUseCase>();
+          addMaterial(
+            .wood,
+            2,
+          );
+          for (var i = 0; i < 2; i++) {
+            deps.fire.load(.makeSoap);
+            cook(
+              .makeSoap,
+              .wood,
+              .campfire,
+              .level3,
+            );
+          }
+          wash(0);
+          wash(0);
+          await pumpEventQueue();
+
+          expect(
+            lines,
+            [
+              HeroReaction.soapMade.line,
+              HeroReaction.soapWashed.line,
+            ],
           );
         },
       );
