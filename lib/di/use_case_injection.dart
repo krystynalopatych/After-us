@@ -27,6 +27,7 @@ import 'package:domain/progress/use_case/level_result_use_case.dart';
 import 'package:domain/progress/use_case/new_game_use_case.dart';
 import 'package:domain/progress/use_case/start_level_use_case.dart';
 import 'package:domain/save/use_case/save_game_use_case.dart';
+import 'package:domain/shelter/use_case/build_shelter_use_case.dart';
 import 'package:domain/soap/use_case/soak_ash_use_case.dart';
 import 'package:domain/soap/use_case/wash_with_soap_use_case.dart';
 import 'package:domain/sound/use_case/hero_voice_use_case.dart';
@@ -48,6 +49,15 @@ import 'package:presentation/di/di_container.dart';
 
 void registerUseCases() {
   diContainer
+    ..registerFactory(
+      () => BuildShelterUseCase(
+        feedbackRepository: diContainer.get(),
+        inventoryRepository: diContainer.get(),
+        selectionRepository: diContainer.get(),
+        shelterRepository: diContainer.get(),
+        soundRepository: diContainer.get(),
+      ),
+    )
     ..registerFactory(
       () => BuildStationUseCase(
         materialRepository: diContainer.get(),
@@ -296,6 +306,7 @@ void registerUseCases() {
         playerRepository: diContainer.get(),
         pollutionRepository: diContainer.get(),
         saveRepository: diContainer.get(),
+        shelterRepository: diContainer.get(),
         stationRepository: diContainer.get(),
         sunSpotRepository: diContainer.get(),
       ),
@@ -358,6 +369,7 @@ void registerUseCases() {
         pollutionRepository: diContainer.get(),
         saveRepository: diContainer.get(),
         selectionRepository: diContainer.get(),
+        shelterRepository: diContainer.get(),
         soundRepository: diContainer.get(),
         stationRepository: diContainer.get(),
         sunSpotRepository: diContainer.get(),

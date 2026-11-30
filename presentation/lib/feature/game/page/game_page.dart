@@ -25,6 +25,7 @@ import 'package:presentation/feature/mushroom/page/mushroom_page.dart';
 import 'package:presentation/feature/mycelium/page/mycelium_page.dart';
 import 'package:presentation/feature/night/page/night_page.dart';
 import 'package:presentation/feature/pickup/page/pickup_page.dart';
+import 'package:presentation/feature/shelter/page/shelter_page.dart';
 import 'package:presentation/feature/sky/page/clouds_page.dart';
 import 'package:presentation/feature/sky/page/sky_page.dart';
 import 'package:presentation/feature/sun_spot/page/sun_spot_page.dart';
@@ -203,6 +204,8 @@ class _GamePageState extends State<GamePage> {
                 Positioned.fill(child: MushroomPage.withBloc(locationTop: _skyHeight)),
                 Positioned.fill(child: MyceliumPage.withBloc(locationTop: _skyHeight)),
               ],
+              if (state.location == .forest && widget.level == .level3)
+                Positioned.fill(child: ShelterPage.withBloc(locationTop: _skyHeight)),
               if (state.location == .lake) ...[
                 Positioned.fromRect(
                   rect: _sunLightRect,

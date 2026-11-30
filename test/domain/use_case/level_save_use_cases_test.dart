@@ -48,6 +48,7 @@ void main() {
       pollutionRepository: deps.pollution,
       saveRepository: deps.save,
       selectionRepository: deps.selection,
+      shelterRepository: deps.shelter,
       soundRepository: deps.sound,
       stationRepository: deps.station,
       sunSpotRepository: deps.sunSpot,
@@ -69,6 +70,7 @@ void main() {
       playerRepository: deps.player,
       pollutionRepository: deps.pollution,
       saveRepository: deps.save,
+      shelterRepository: deps.shelter,
       stationRepository: deps.station,
       sunSpotRepository: deps.sunSpot,
     );

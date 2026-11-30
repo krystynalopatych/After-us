@@ -13,6 +13,7 @@ import 'package:domain/player/model/meals_eaten.dart';
 import 'package:domain/player/model/player_stats.dart';
 import 'package:domain/pollution/model/pollution.dart';
 import 'package:domain/progress/model/game_level.dart';
+import 'package:domain/shelter/model/shelter.dart';
 import 'package:domain/station/model/campfire_uses.dart';
 import 'package:domain/station/model/station.dart';
 import 'package:domain/sun_spot/model/sun_bottle.dart';
@@ -38,6 +39,7 @@ final class GameSave extends Equatable {
   final GardenBed gardenBed;
   final MushroomFarm mushroomFarm;
   final MyceliumPatch myceliumPatch;
+  final List<Shelter> shelters;
 
   const GameSave({
     required this.level,
@@ -59,6 +61,7 @@ final class GameSave extends Equatable {
     this.gardenBed = const .none(),
     this.mushroomFarm = const .none(),
     this.myceliumPatch = const .empty(),
+    this.shelters = const [Shelter.empty(), Shelter.empty()],
   });
 
   GameSave copyWith({
@@ -81,6 +84,7 @@ final class GameSave extends Equatable {
     GardenBed? gardenBed,
     MushroomFarm? mushroomFarm,
     MyceliumPatch? myceliumPatch,
+    List<Shelter>? shelters,
   }) => GameSave(
     level: level ?? this.level,
     location: location ?? this.location,
@@ -101,6 +105,7 @@ final class GameSave extends Equatable {
     gardenBed: gardenBed ?? this.gardenBed,
     mushroomFarm: mushroomFarm ?? this.mushroomFarm,
     myceliumPatch: myceliumPatch ?? this.myceliumPatch,
+    shelters: shelters ?? this.shelters,
   );
 
   @override
@@ -124,5 +129,6 @@ final class GameSave extends Equatable {
     gardenBed,
     mushroomFarm,
     myceliumPatch,
+    shelters,
   ];
 }

@@ -20,6 +20,7 @@ import 'package:domain/progress/repository/carry_over_repository.dart';
 import 'package:domain/save/model/game_save.dart';
 import 'package:domain/save/repository/save_repository.dart';
 import 'package:domain/selection/repository/selection_repository.dart';
+import 'package:domain/shelter/repository/shelter_repository.dart';
 import 'package:domain/sound/repository/sound_repository.dart';
 import 'package:domain/station/repository/campfire_repository.dart';
 import 'package:domain/station/repository/fire_repository.dart';
@@ -49,6 +50,7 @@ final class StartLevelUseCase {
   final PollutionRepository _pollutionRepository;
   final SaveRepository _saveRepository;
   final SelectionRepository _selectionRepository;
+  final ShelterRepository _shelterRepository;
   final SoundRepository _soundRepository;
   final StationRepository _stationRepository;
   final SunSpotRepository _sunSpotRepository;
@@ -76,6 +78,7 @@ final class StartLevelUseCase {
     required this._pollutionRepository,
     required this._saveRepository,
     required this._selectionRepository,
+    required this._shelterRepository,
     required this._soundRepository,
     required this._stationRepository,
     required this._sunSpotRepository,
@@ -113,6 +116,7 @@ final class StartLevelUseCase {
     _gardenBedRepository.restore(save.gardenBed);
     _mushroomFarmRepository.restore(save.mushroomFarm);
     _myceliumRepository.restore(save.myceliumPatch);
+    _shelterRepository.restore(save.shelters);
     _mealRepository.restore(save.meals);
     _locationRepository.setLocation(save.location);
   }
@@ -142,6 +146,7 @@ final class StartLevelUseCase {
     _gardenBedRepository.restore(carryOver.gardenBed);
     _mushroomFarmRepository.restore(carryOver.mushroomFarm);
     _myceliumRepository.reset();
+    _shelterRepository.reset();
     _locationRepository.setLocation(.house);
   }
 

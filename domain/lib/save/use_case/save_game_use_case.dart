@@ -15,6 +15,7 @@ import 'package:domain/pollution/repository/pollution_repository.dart';
 import 'package:domain/progress/model/game_level.dart';
 import 'package:domain/save/model/game_save.dart';
 import 'package:domain/save/repository/save_repository.dart';
+import 'package:domain/shelter/repository/shelter_repository.dart';
 import 'package:domain/station/repository/campfire_repository.dart';
 import 'package:domain/station/repository/station_repository.dart';
 import 'package:domain/sun_spot/repository/sun_spot_repository.dart';
@@ -36,6 +37,7 @@ final class SaveGameUseCase {
   final PlayerRepository _playerRepository;
   final PollutionRepository _pollutionRepository;
   final SaveRepository _saveRepository;
+  final ShelterRepository _shelterRepository;
   final StationRepository _stationRepository;
   final SunSpotRepository _sunSpotRepository;
 
@@ -56,6 +58,7 @@ final class SaveGameUseCase {
     required this._playerRepository,
     required this._pollutionRepository,
     required this._saveRepository,
+    required this._shelterRepository,
     required this._stationRepository,
     required this._sunSpotRepository,
   });
@@ -80,6 +83,7 @@ final class SaveGameUseCase {
       gardenBed: _gardenBedRepository.bed,
       mushroomFarm: _mushroomFarmRepository.farm,
       myceliumPatch: _myceliumRepository.patch,
+      shelters: _shelterRepository.shelters,
       meals: _mealRepository.meals,
     ),
   );

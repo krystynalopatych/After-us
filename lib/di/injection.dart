@@ -25,6 +25,7 @@ import 'package:data/progress/repository/carry_over_repository_impl.dart';
 import 'package:data/progress/repository/progress_repository_impl.dart';
 import 'package:data/save/repository/save_repository_impl.dart';
 import 'package:data/selection/repository/selection_repository_impl.dart';
+import 'package:data/shelter/repository/shelter_repository_impl.dart';
 import 'package:data/sound/repository/sound_repository_impl.dart';
 import 'package:data/station/repository/campfire_repository_impl.dart';
 import 'package:data/station/repository/fire_repository_impl.dart';
@@ -60,6 +61,7 @@ import 'package:domain/progress/repository/carry_over_repository.dart';
 import 'package:domain/progress/repository/progress_repository.dart';
 import 'package:domain/save/repository/save_repository.dart';
 import 'package:domain/selection/repository/selection_repository.dart';
+import 'package:domain/shelter/repository/shelter_repository.dart';
 import 'package:domain/sound/repository/sound_repository.dart';
 import 'package:domain/station/repository/campfire_repository.dart';
 import 'package:domain/station/repository/fire_repository.dart';
@@ -103,6 +105,7 @@ void registerDependencies() {
     ..registerSingleton<ProgressRepository>(ProgressRepositoryImpl())
     ..registerSingleton<SaveRepository>(SaveRepositoryImpl())
     ..registerSingleton<SelectionRepository>(SelectionRepositoryImpl())
+    ..registerSingleton<ShelterRepository>(ShelterRepositoryImpl())
     ..registerSingleton<SoundRepository>(SoundRepositoryImpl())
     ..registerSingleton<StationRepository>(StationRepositoryImpl())
     ..registerSingleton<SunSpotRepository>(SunSpotRepositoryImpl())
