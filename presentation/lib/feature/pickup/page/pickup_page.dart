@@ -197,7 +197,19 @@ class _PickupPageState extends State<PickupPage> {
 
   static Size _size(PickupKind kind) => switch (kind) {
     .cattail || .berryBush || .mushroomStump => _plantSize,
-    .plastic || .cloth || .sand || .wood || .metal || .organics || .algae || .clay || .cardboard || .seeds => _itemSize,
+    .plastic ||
+    .cloth ||
+    .sand ||
+    .wood ||
+    .metal ||
+    .organics ||
+    .algae ||
+    .clay ||
+    .cardboard ||
+    .seeds ||
+    .oil ||
+    .chlorine ||
+    .electronics => _itemSize,
   };
 
   static AssetGenImage _foundImage(
@@ -209,7 +221,19 @@ class _PickupPageState extends State<PickupPage> {
       .cattail => images.imgKoreniKamyshaSyrye,
       .berryBush => images.imgBerries,
       .mushroomStump => images.imgMushroomsSyrye,
-      .plastic || .cloth || .sand || .wood || .metal || .organics || .algae || .clay || .cardboard || .seeds => _image(
+      .plastic ||
+      .cloth ||
+      .sand ||
+      .wood ||
+      .metal ||
+      .organics ||
+      .algae ||
+      .clay ||
+      .cardboard ||
+      .seeds ||
+      .oil ||
+      .chlorine ||
+      .electronics => _image(
         context,
         kind,
       ),
@@ -235,6 +259,9 @@ class _PickupPageState extends State<PickupPage> {
       .cardboard => images.imgCardboard,
       .seeds => images.imgSeeds,
       .mushroomStump => images.imgMushrooms,
+      .oil => images.imgOil,
+      .chlorine => images.imgChlorine,
+      .electronics => images.imgProvoda,
     };
   }
 }

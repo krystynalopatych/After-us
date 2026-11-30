@@ -12,7 +12,10 @@ enum HeroReaction {
     line: "The cattail is gone and the dump is picked clean... If I want to eat, I'll have to grow my own food.",
   ),
   cardboardBurned(line: "That cardboard could have grown mushrooms... and now it's just smoke."),
-  seedsEaten(line: "I shouldn't have... Those seeds could have fed me for days.");
+  seedsEaten(line: "I shouldn't have... Those seeds could have fed me for days."),
+  level3Intro(
+    line: "I'm not the only one left... Whoever wrote that note will need shelter. I can build it from what others threw away.",
+  );
 
   final String line;
 

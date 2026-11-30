@@ -233,7 +233,7 @@ void main() {
           for (var i = 0; i < 60; i++) {
             deps.inventory.add(.cookingPot);
           }
-          final food = deps.pickup.pickups.firstWhere((pickup) => pickup.kind.food != null);
+          final food = deps.pickup.pickups.firstWhere((pickup) => pickup.kind.item != null);
 
           expect(
             diContainer.get<KeepPickupUseCase>()(food),

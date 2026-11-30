@@ -97,7 +97,13 @@ enum InventoryItem {
   clayFridge,
   gardenBed,
   greenhouse,
-  wetCardboard;
+  wetCardboard,
+  electronics,
+  lye,
+  soap,
+  ecoBrick,
+  myceliumBlock,
+  moserLamp;
 
   final double hunger;
   final double thirst;

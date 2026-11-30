@@ -99,11 +99,7 @@ class _StartPageState extends State<StartPage> {
     ];
   }
 
-  void _onLevelTap(GameLevel level) {
-    if (level != .level3) {
-      AppRoute.fromLevel(level).go(context);
-    }
-  }
+  void _onLevelTap(GameLevel level) => AppRoute.fromLevel(level).go(context);
 
   BackgroundElement _button(
     int index,

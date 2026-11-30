@@ -30,18 +30,22 @@ void main() {
   });
 
   test(
-    'level 2 starts with the hero line once per game, other levels say nothing',
+    'levels 2 and 3 start with their hero line once per game, level 1 says nothing',
     () async {
       final intro = diContainer.get<LevelIntroUseCase>();
       intro(.level1);
       intro(.level2);
       intro(.level2);
       intro(.level3);
+      intro(.level3);
       await pumpEventQueue();
 
       expect(
         lines,
-        [HeroReaction.level2Intro.line],
+        [
+          HeroReaction.level2Intro.line,
+          HeroReaction.level3Intro.line,
+        ],
       );
     },
   );

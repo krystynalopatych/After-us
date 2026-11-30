@@ -402,6 +402,10 @@ class $ResourcesAssetsImagesGen {
   AssetGenImage get imgMoserLamp =>
       const AssetGenImage('resources/assets/images/img_moser_lamp.webp');
 
+  /// File path: resources/assets/images/img_moser_lamp_icon.webp
+  AssetGenImage get imgMoserLampIcon =>
+      const AssetGenImage('resources/assets/images/img_moser_lamp_icon.webp');
+
   /// File path: resources/assets/images/img_mushrooms.webp
   AssetGenImage get imgMushrooms =>
       const AssetGenImage('resources/assets/images/img_mushrooms.webp');
@@ -666,6 +670,7 @@ class $ResourcesAssetsImagesGen {
     imgMiceliy,
     imgMoon,
     imgMoserLamp,
+    imgMoserLampIcon,
     imgMushrooms,
     imgMushroomsCooked,
     imgMushroomsFarm,

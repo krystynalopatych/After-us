@@ -23,14 +23,10 @@ enum GameMaterial {
     pollutesWater: true,
     pollutesSoil: true,
   ),
-  electronics(
-    airPoints: 5,
-    pollutesWater: true,
-    pollutesSoil: true,
-  ),
   charcoal,
   compost(airPoints: 0),
-  clayPot;
+  clayPot,
+  ash;
 
   final int airPoints;
   final bool pollutesWater;

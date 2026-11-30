@@ -26,7 +26,7 @@ final class KeepPickupUseCase {
   bool call(Pickup pickup) {
     if (pickup.kind.material case final material?) {
       _materialRepository.add(material);
-    } else if (pickup.kind.food case final food? when !_inventoryRepository.add(food)) {
+    } else if (pickup.kind.item case final item? when !_inventoryRepository.add(item)) {
       return false;
     }
     _pickupRepository.collect(pickup);
