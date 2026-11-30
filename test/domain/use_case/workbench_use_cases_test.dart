@@ -36,6 +36,7 @@ void main() {
       feedbackRepository: deps.feedback,
       inventoryRepository: deps.inventory,
       materialRepository: deps.material,
+      playerRepository: deps.player,
       selectionRepository: deps.selection,
       soundRepository: deps.sound,
       workbenchRepository: deps.workbench,
@@ -76,31 +77,46 @@ void main() {
         'matches only the exact set of materials',
         () {
           expect(
-            WorkbenchRecipe.fromMaterials({GameMaterial.metal: 1}),
+            WorkbenchRecipe.fromMaterials(
+              {GameMaterial.metal: 1},
+              .level1,
+            ),
             WorkbenchRecipe.cookingPot,
           );
           expect(
-            WorkbenchRecipe.fromMaterials({GameMaterial.metal: 3}),
+            WorkbenchRecipe.fromMaterials(
+              {GameMaterial.metal: 3},
+              .level1,
+            ),
             WorkbenchRecipe.rocketStove,
           );
           expect(
-            WorkbenchRecipe.fromMaterials({GameMaterial.metal: 2}),
+            WorkbenchRecipe.fromMaterials(
+              {GameMaterial.metal: 2},
+              .level1,
+            ),
             isNull,
           );
           expect(
-            WorkbenchRecipe.fromMaterials({
-              GameMaterial.plastic: 1,
-              GameMaterial.cloth: 1,
-              GameMaterial.sand: 1,
-              GameMaterial.charcoal: 1,
-            }),
+            WorkbenchRecipe.fromMaterials(
+              {
+                GameMaterial.plastic: 1,
+                GameMaterial.cloth: 1,
+                GameMaterial.sand: 1,
+                GameMaterial.charcoal: 1,
+              },
+              .level1,
+            ),
             WorkbenchRecipe.waterFilter,
           );
           expect(
-            WorkbenchRecipe.fromMaterials({
-              GameMaterial.plastic: 1,
-              GameMaterial.cloth: 1,
-            }),
+            WorkbenchRecipe.fromMaterials(
+              {
+                GameMaterial.plastic: 1,
+                GameMaterial.cloth: 1,
+              },
+              .level1,
+            ),
             isNull,
           );
         },
@@ -297,7 +313,7 @@ void main() {
           onBench(const [null, WorkbenchItem.material(.plastic), null, null]);
 
           expect(
-            craft(),
+            craft(.level1),
             isTrue,
           );
           expect(
@@ -329,7 +345,7 @@ void main() {
         () {
           onBench(const [WorkbenchItem.material(.metal), null, null, null]);
 
-          craft();
+          craft(.level1);
           returnItems();
 
           expect(
@@ -354,7 +370,7 @@ void main() {
           ]);
 
           expect(
-            craft(),
+            craft(.level1),
             isTrue,
           );
           expect(
@@ -379,7 +395,7 @@ void main() {
           ]);
 
           expect(
-            craft(),
+            craft(.level1),
             isTrue,
           );
           expect(
@@ -404,7 +420,7 @@ void main() {
           ]);
 
           expect(
-            craft(),
+            craft(.level1),
             isTrue,
           );
           expect(
@@ -429,7 +445,7 @@ void main() {
           onBench(const [WorkbenchItem.item(.cleanWater), WorkbenchItem.item(.algae), null, null]);
 
           expect(
-            craft(),
+            craft(.level1),
             isTrue,
           );
           expect(
@@ -445,7 +461,7 @@ void main() {
           onBench(const [WorkbenchItem.item(.algae), WorkbenchItem.item(.bottleFilteredWater), null, null]);
 
           expect(
-            craft(),
+            craft(.level1),
             isTrue,
           );
           expect(
@@ -460,7 +476,7 @@ void main() {
         () {
           onBench(const [WorkbenchItem.item(.algae), WorkbenchItem.item(.sodisLakeWater), null, null]);
           expect(
-            craft(),
+            craft(.level1),
             isFalse,
           );
 
@@ -471,7 +487,7 @@ void main() {
             WorkbenchItem.item(.cleanWater),
           ]);
           expect(
-            craft(),
+            craft(.level1),
             isFalse,
           );
           expect(
@@ -485,11 +501,11 @@ void main() {
         'every first craft writes a book record, repeats do not',
         () {
           onBench(const [WorkbenchItem.material(.metal), null, null, null]);
-          craft();
+          craft(.level1);
           onBench(const [WorkbenchItem.material(.metal), null, null, null]);
-          craft();
+          craft(.level1);
           onBench(const [WorkbenchItem.item(.algae), WorkbenchItem.item(.cleanWater), null, null]);
-          craft();
+          craft(.level1);
 
           expect(
             deps.book.book.records,
@@ -508,7 +524,7 @@ void main() {
           onBench(const [WorkbenchItem.material(.metal), WorkbenchItem.material(.metal), null, null]);
 
           expect(
-            craft(),
+            craft(.level1),
             isFalse,
           );
           expect(
@@ -532,7 +548,7 @@ void main() {
           onBench(const [WorkbenchItem.material(.metal), null, null, null]);
 
           expect(
-            craft(),
+            craft(.level1),
             isFalse,
           );
           expect(

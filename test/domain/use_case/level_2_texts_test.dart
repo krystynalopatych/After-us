@@ -76,6 +76,7 @@ void main() {
         .fireClayPot,
         .wood,
         .campfire,
+        .level2,
       );
 
       expect(
@@ -103,6 +104,7 @@ void main() {
           .makeCharcoal,
           .cardboard,
           .campfire,
+          .level2,
         );
       }
       await pumpEventQueue();

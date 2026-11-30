@@ -95,6 +95,7 @@ void main() {
                 .fireClayPot,
                 .wood,
                 station,
+                .level2,
               ),
               isTrue,
             );
@@ -161,7 +162,7 @@ void main() {
             );
           }
 
-          final isCrafted = diContainer.get<CraftUseCase>()();
+          final isCrafted = diContainer.get<CraftUseCase>()(.level2);
 
           expect(
             isCrafted,

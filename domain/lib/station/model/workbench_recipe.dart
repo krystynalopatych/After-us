@@ -2,6 +2,7 @@ import 'package:domain/book/model/book_record.dart';
 import 'package:domain/construction/model/construction.dart';
 import 'package:domain/inventory/model/inventory_item.dart';
 import 'package:domain/material/model/game_material.dart';
+import 'package:domain/progress/model/game_level.dart';
 
 enum WorkbenchRecipe {
   sodisBottle(
@@ -54,24 +55,42 @@ enum WorkbenchRecipe {
     ingredients: {GameMaterial.plastic: 2},
     result: .greenhouse,
     record: .greenhouse,
+    levels: {
+      GameLevel.level1,
+      GameLevel.level2,
+    },
+  ),
+  ecoBrick(
+    ingredients: {GameMaterial.plastic: 2},
+    result: .ecoBrick,
+    record: .ecoBrick,
+    levels: {GameLevel.level3},
   );
 
   final Map<GameMaterial, int> ingredients;
   final InventoryItem result;
   final BookRecord record;
   final Construction? construction;
+  final Set<GameLevel> levels;
 
   const WorkbenchRecipe({
     required this.ingredients,
     required this.result,
     required this.record,
     this.construction,
+    this.levels = const {
+      GameLevel.level1,
+      GameLevel.level2,
+      GameLevel.level3,
+    },
   });
 
   bool isMadeFrom(Map<GameMaterial, int> materials) =>
       materials.length == ingredients.length &&
       ingredients.entries.every((entry) => materials[entry.key] == entry.value);
 
-  static WorkbenchRecipe? fromMaterials(Map<GameMaterial, int> materials) =>
-      values.where((recipe) => recipe.isMadeFrom(materials)).firstOrNull;
+  static WorkbenchRecipe? fromMaterials(
+    Map<GameMaterial, int> materials,
+    GameLevel level,
+  ) => values.where((recipe) => recipe.levels.contains(level) && recipe.isMadeFrom(materials)).firstOrNull;
 }

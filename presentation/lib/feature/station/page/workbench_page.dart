@@ -1,3 +1,4 @@
+import 'package:domain/progress/model/game_level.dart';
 import 'package:domain/station/model/workbench_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -18,10 +19,11 @@ class WorkbenchPage extends StatefulWidget {
   });
 
   static Widget withBloc({
+    required GameLevel level,
     required VoidCallback onClose,
     required VoidCallback onBookTap,
   }) => BlocProvider(
-    create: (_) => WorkbenchBloc()..add(const WorkbenchStarted()),
+    create: (_) => WorkbenchBloc()..add(WorkbenchStarted(level)),
     child: WorkbenchPage._(
       onClose: onClose,
       onBookTap: onBookTap,

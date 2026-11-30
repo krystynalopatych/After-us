@@ -226,12 +226,14 @@ class _GamePageState extends State<GamePage> {
                 Positioned.fill(
                   child: CampfirePage.withBloc(
                     station: station,
+                    level: widget.level,
                     onClose: () => _bloc.add(const GameFireClosed()),
                   ),
                 ),
               if (state.isWorkbenchOpen)
                 Positioned.fill(
                   child: WorkbenchPage.withBloc(
+                    level: widget.level,
                     onClose: () => _bloc.add(const GameWorkbenchClosed()),
                     onBookTap: () => _bloc.add(const GameBookTapped()),
                   ),

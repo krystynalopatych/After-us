@@ -260,7 +260,7 @@ void main() {
           );
 
           expect(
-            craft(),
+            craft(.level1),
             isFalse,
           );
           expect(
@@ -275,7 +275,7 @@ void main() {
               const WorkbenchItem.material(.plastic),
             );
           expect(
-            craft(),
+            craft(.level1),
             isTrue,
           );
           expect(
@@ -299,7 +299,7 @@ void main() {
             );
 
           expect(
-            diContainer.get<CraftUseCase>()(),
+            diContainer.get<CraftUseCase>()(.level1),
             isTrue,
           );
           expect(
@@ -321,6 +321,7 @@ void main() {
               .cookCattailRoot,
               .wood,
               .campfire,
+              .level1,
             ),
             isTrue,
           );

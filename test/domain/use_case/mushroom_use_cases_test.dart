@@ -150,7 +150,7 @@ void main() {
             );
 
           expect(
-            craft(),
+            craft(.level2),
             isTrue,
           );
           expect(
@@ -171,7 +171,7 @@ void main() {
               1,
               const WorkbenchItem.item(.bottleLakeWater),
             );
-          craft();
+          craft(.level2);
 
           expect(
             deps.inventory.count(.wetCardboard),
@@ -204,7 +204,7 @@ void main() {
           );
 
           expect(
-            craft(),
+            craft(.level2),
             isFalse,
           );
 
@@ -219,7 +219,7 @@ void main() {
               const WorkbenchItem.item(.berries),
             );
           expect(
-            craft(),
+            craft(.level2),
             isFalse,
           );
         },

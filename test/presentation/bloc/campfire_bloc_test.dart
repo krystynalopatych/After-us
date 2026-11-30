@@ -10,7 +10,13 @@ void main() {
   setUp(() async {
     deps = TestDependencies();
     await deps.register();
-    bloc = CampfireBloc()..add(const CampfireStarted(.campfire));
+    bloc = CampfireBloc()
+      ..add(
+        const CampfireStarted(
+          .campfire,
+          .level1,
+        ),
+      );
     await pumpEventQueue();
   });
 

@@ -7,6 +7,8 @@ import 'package:domain/inventory/model/inventory_item.dart';
 import 'package:domain/inventory/repository/inventory_repository.dart';
 import 'package:domain/material/model/game_material.dart';
 import 'package:domain/material/repository/material_repository.dart';
+import 'package:domain/player/repository/player_repository.dart';
+import 'package:domain/progress/model/game_level.dart';
 import 'package:domain/selection/repository/selection_repository.dart';
 import 'package:domain/sound/repository/sound_repository.dart';
 import 'package:domain/station/model/workbench_recipe.dart';
@@ -15,12 +17,19 @@ import 'package:domain/station/repository/workbench_repository.dart';
 final class CraftUseCase {
   static const _algaePerWater = 2;
   static const _cardboardPerWater = 2;
+  static const _dismantleHealthPenalty = 10.0;
+  static const _lyeIngredients = {GameMaterial.ash: 1};
+  static const _moserLampIngredients = {
+    GameMaterial.plastic: 1,
+    GameMaterial.chlorine: 1,
+  };
 
   final BookRepository _bookRepository;
   final ConstructionRepository _constructionRepository;
   final FeedbackRepository _feedbackRepository;
   final InventoryRepository _inventoryRepository;
   final MaterialRepository _materialRepository;
+  final PlayerRepository _playerRepository;
   final SelectionRepository _selectionRepository;
   final SoundRepository _soundRepository;
   final WorkbenchRepository _workbenchRepository;
@@ -31,12 +40,13 @@ final class CraftUseCase {
     required this._feedbackRepository,
     required this._inventoryRepository,
     required this._materialRepository,
+    required this._playerRepository,
     required this._selectionRepository,
     required this._soundRepository,
     required this._workbenchRepository,
   });
 
-  bool call() {
+  bool call(GameLevel level) {
     final placed = _workbenchRepository.slots.nonNulls;
     final materials = <GameMaterial, int>{};
     for (final material in placed.map((slot) => slot.material).nonNulls) {
@@ -47,12 +57,40 @@ final class CraftUseCase {
       );
     }
     final items = placed.map((slot) => slot.item).nonNulls.toList();
-    final isCrafted = switch ((items.isEmpty, materials.keys.toSet())) {
-      (true, _) => _craft(materials),
-      (false, final kinds) when kinds.length == 1 && kinds.single == GameMaterial.cardboard => _soakCardboard(
+    final isCrafted = switch (items) {
+      [] => _craft(
+        materials,
+        level,
+      ),
+      [InventoryItem.electronics] when materials.isEmpty => _dismantleElectronics(),
+      _ when materials.keys.length == 1 && materials.keys.single == GameMaterial.cardboard => _soakCardboard(
         materials[GameMaterial.cardboard] ?? 0,
         items,
       ),
+      [final water]
+          when _isExactly(
+                materials,
+                _lyeIngredients,
+              ) &&
+              water.water == .lake =>
+        _withWater(
+          water,
+          result: .lye,
+          record: .lye,
+          text: 'You soaked ash in lake water +1 lye',
+        ),
+      [final water]
+          when _isExactly(
+                materials,
+                _moserLampIngredients,
+              ) &&
+              (water.water?.isClean ?? false) =>
+        _withWater(
+          water,
+          result: .moserLamp,
+          record: .moserLamp,
+          text: 'You made a Moser lamp',
+        ),
       _ => _soakAlgae(
         materials,
         items,
@@ -66,8 +104,14 @@ final class CraftUseCase {
     return isCrafted;
   }
 
-  bool _craft(Map<GameMaterial, int> materials) {
-    final recipe = WorkbenchRecipe.fromMaterials(materials);
+  bool _craft(
+    Map<GameMaterial, int> materials,
+    GameLevel level,
+  ) {
+    final recipe = WorkbenchRecipe.fromMaterials(
+      materials,
+      level,
+    );
     if (recipe == null) {
       _show(const FeedbackMessage(text: 'Nothing can be crafted from this'));
       return false;
@@ -165,7 +209,65 @@ final class CraftUseCase {
     return true;
   }
 
+  bool _dismantleElectronics() {
+    _materialRepository.add(.metal);
+    final stats = _playerRepository.stats;
+    _playerRepository.setStats(
+      stats.copyWith(
+        health: (stats.health - _dismantleHealthPenalty).clamp(
+          0.0,
+          stats.healthCeiling,
+        ),
+      ),
+    );
+    _show(
+      const FeedbackMessage(
+        text: 'You took the electronics apart +1 metal −10 health',
+        heroLine: 'My hands sting... There was something toxic inside.',
+        mood: .sad,
+      ),
+    );
+    return true;
+  }
+
+  bool _withWater(
+    InventoryItem water, {
+    required InventoryItem result,
+    required BookRecord record,
+    required String text,
+  }) {
+    if (!_inventoryRepository.exchange(
+      const [],
+      [
+        result,
+        ?water.emptyBottle,
+      ],
+    )) {
+      _show(const FeedbackMessage(text: 'Your inventory is full'));
+      return false;
+    }
+    final container = water.container;
+    if (container != null) {
+      _materialRepository.add(container);
+    }
+    _bookRepository.write(record);
+    _show(
+      FeedbackMessage(
+        text: container != null ? '$text +1 ${container.name}' : text,
+        mood: .happy,
+      ),
+    );
+    return true;
+  }
+
   void _show(FeedbackMessage message) => _feedbackRepository.show(message);
+
+  static bool _isExactly(
+    Map<GameMaterial, int> materials,
+    Map<GameMaterial, int> ingredients,
+  ) =>
+      materials.length == ingredients.length &&
+      ingredients.entries.every((entry) => materials[entry.key] == entry.value);
 
   static String _text(WorkbenchRecipe recipe) => switch (recipe) {
     .sodisBottle => 'You crafted a SODIS bottle',
@@ -176,5 +278,6 @@ final class CraftUseCase {
     .clayFridge => 'You built a clay fridge',
     .gardenBed => 'You made a garden bed',
     .greenhouse => 'You made a greenhouse',
+    .ecoBrick => 'You made an eco-brick',
   };
 }

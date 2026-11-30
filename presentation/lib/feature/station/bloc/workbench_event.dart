@@ -8,7 +8,12 @@ sealed class WorkbenchEvent extends Equatable {
 }
 
 final class WorkbenchStarted extends WorkbenchEvent {
-  const WorkbenchStarted();
+  final GameLevel level;
+
+  const WorkbenchStarted(this.level);
+
+  @override
+  List<Object?> get props => [level];
 }
 
 final class WorkbenchSlotTapped extends WorkbenchEvent {

@@ -14,6 +14,11 @@ extension BookRecordTextExtension on BookRecord {
     .wetCardboard => 'Wet cardboard: cardboard and any water',
     .mushroomFarm => 'Mushroom farm: 2 wet cardboard and a wild mushroom',
     .clayPot => 'Clay pot: 2 clay fired in the fire',
+    .ecoBrick => 'Eco-brick: 2 plastic',
+    .moserLamp => 'Moser lamp: plastic, chlorine and clean water',
+    .ash => 'Ash: left in the fire after burning wood',
+    .lye => 'Lye: ash soaked in lake water',
+    .soap => 'Soap: lye and oil cooked in the fire',
   };
 
   String get fact => switch (this) {
@@ -35,5 +40,11 @@ extension BookRecordTextExtension on BookRecord {
       'Oyster mushrooms grow on wet cardboard and coffee grounds. City farms turn waste into food this way.',
     .clayPot =>
       'Fired clay pots are among the oldest tools people made. Unglazed clay lets water seep and cool the pot.',
+    .ecoBrick => 'A bottle packed hard with plastic becomes a brick. Whole schools in Guatemala are built from them.',
+    .moserLamp =>
+      'A bottle of water in a hole in the roof bends sunlight into the room. Chlorine keeps the water clear for years.',
+    .ash => 'Wood ash is full of potash. People made lye from it for thousands of years before shops sold soap.',
+    .lye => 'Water dripping through ash turns into lye. It cuts grease and is the base of homemade soap.',
+    .soap => 'Lye and old oil boiled together become soap. Washing hands with it stops many sicknesses from spreading.',
   };
 }

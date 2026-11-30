@@ -9,6 +9,7 @@ import 'package:domain/location/model/game_location.dart';
 import 'package:domain/location/repository/location_repository.dart';
 import 'package:domain/location/use_case/travel_use_case.dart';
 import 'package:domain/mushroom/use_case/soak_cardboard_use_case.dart';
+import 'package:domain/soap/use_case/soak_ash_use_case.dart';
 import 'package:domain/station/model/station.dart';
 import 'package:domain/station/use_case/place_station_use_case.dart';
 import 'package:domain/station/use_case/return_station_items_use_case.dart';
@@ -28,6 +29,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
   final PlaceStationUseCase _placeStationUseCase;
   final ReadNoteUseCase _readNoteUseCase;
   final ReturnStationItemsUseCase _returnStationItemsUseCase;
+  final SoakAshUseCase _soakAshUseCase;
   final SoakCardboardUseCase _soakCardboardUseCase;
   final StationChoicesUseCase _stationChoicesUseCase;
   final TravelUseCase _travelUseCase;
@@ -41,6 +43,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
       _placeStationUseCase = diContainer.get(),
       _readNoteUseCase = diContainer.get(),
       _returnStationItemsUseCase = diContainer.get(),
+      _soakAshUseCase = diContainer.get(),
       _soakCardboardUseCase = diContainer.get(),
       _stationChoicesUseCase = diContainer.get(),
       _travelUseCase = diContainer.get(),
@@ -126,7 +129,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     GameLakeWaterTapped event,
     Emitter<GameState> emit,
   ) {
-    if (_soakCardboardUseCase()) {
+    if (_soakCardboardUseCase() || _soakAshUseCase()) {
       return;
     }
     switch (_lakeWaterRequestUseCase()) {
