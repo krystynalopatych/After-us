@@ -153,7 +153,7 @@ void main() {
     );
     expect(
       deps.pickup.pickups.isEmpty,
-      level == .level3,
+      isFalse,
     );
   }
 

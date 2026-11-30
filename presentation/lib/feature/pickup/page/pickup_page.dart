@@ -9,6 +9,7 @@ import 'package:presentation/extension/build_context_extension.dart';
 import 'package:presentation/extension/item_title_extension.dart';
 import 'package:presentation/feature/level_1/model/level_1_config.dart';
 import 'package:presentation/feature/level_2/model/level_2_config.dart';
+import 'package:presentation/feature/level_3/model/level_3_config.dart';
 import 'package:presentation/feature/pickup/bloc/pickup_bloc.dart';
 import 'package:presentation/generated/assets/assets.gen.dart';
 
@@ -183,7 +184,7 @@ class _PickupPageState extends State<PickupPage> {
   Offset _spot(Pickup pickup) => switch (widget.level) {
     .level1 => Level1Config.pickupSpots[pickup.id],
     .level2 => Level2Config.pickupSpots[pickup.id],
-    .level3 => Offset.zero,
+    .level3 => Level3Config.pickupSpots[pickup.id],
   };
 
   static String _targetTitle(GameLocation target) => switch (target) {
