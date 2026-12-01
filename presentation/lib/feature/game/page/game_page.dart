@@ -15,6 +15,7 @@ import 'package:presentation/feature/dialogue/page/dialogue_page.dart';
 import 'package:presentation/feature/feedback/page/feedback_page.dart';
 import 'package:presentation/feature/fridge/page/fridge_page.dart';
 import 'package:presentation/feature/game/bloc/game_bloc.dart';
+import 'package:presentation/feature/game_over/page/final_page.dart';
 import 'package:presentation/feature/game_over/page/game_over_page.dart';
 import 'package:presentation/feature/garden/page/garden_page.dart';
 import 'package:presentation/feature/goal/page/goal_page.dart';
@@ -22,8 +23,10 @@ import 'package:presentation/feature/hud/page/hud_page.dart';
 import 'package:presentation/feature/lake/page/lake_page.dart';
 import 'package:presentation/feature/menu/page/menu_page.dart';
 import 'package:presentation/feature/mushroom/page/mushroom_page.dart';
+import 'package:presentation/feature/mycelium/page/mycelium_page.dart';
 import 'package:presentation/feature/night/page/night_page.dart';
 import 'package:presentation/feature/pickup/page/pickup_page.dart';
+import 'package:presentation/feature/shelter/page/shelter_page.dart';
 import 'package:presentation/feature/sky/page/clouds_page.dart';
 import 'package:presentation/feature/sky/page/sky_page.dart';
 import 'package:presentation/feature/sun_spot/page/sun_spot_page.dart';
@@ -47,7 +50,7 @@ class GamePage extends StatefulWidget {
     required GameLevel level,
     required VoidCallback onRetry,
   }) => BlocProvider(
-    create: (_) => GameBloc()..add(const GameStarted()),
+    create: (_) => GameBloc(level: level)..add(const GameStarted()),
     child: GamePage._(
       level: level,
       onRetry: onRetry,
@@ -200,7 +203,10 @@ class _GamePageState extends State<GamePage> {
                 Positioned.fill(child: CompostPage.withBloc(locationTop: _skyHeight)),
                 Positioned.fill(child: GardenPage.withBloc(locationTop: _skyHeight)),
                 Positioned.fill(child: MushroomPage.withBloc(locationTop: _skyHeight)),
+                Positioned.fill(child: MyceliumPage.withBloc(locationTop: _skyHeight)),
               ],
+              if (state.location == .forest && widget.level == .level3)
+                Positioned.fill(child: ShelterPage.withBloc(locationTop: _skyHeight)),
               if (state.location == .lake) ...[
                 Positioned.fromRect(
                   rect: _sunLightRect,
@@ -268,6 +274,7 @@ class _GamePageState extends State<GamePage> {
                 Positioned.fill(
                   child: WaterChoicePage.withBloc(
                     water: water,
+                    level: widget.level,
                     onClose: () => _bloc.add(const GameWaterChoiceClosed()),
                   ),
                 ),
@@ -298,10 +305,16 @@ class _GamePageState extends State<GamePage> {
             ],
           ),
           if (state.isMapOpen) _map(),
-          GameOverPage.withBloc(
-            level: widget.level,
-            onRetry: widget.onRetry,
-          ),
+          if (widget.level.isFinal)
+            FinalPage.withBloc(
+              level: widget.level,
+              onRetry: widget.onRetry,
+            )
+          else
+            GameOverPage.withBloc(
+              level: widget.level,
+              onRetry: widget.onRetry,
+            ),
         ],
       ),
     );

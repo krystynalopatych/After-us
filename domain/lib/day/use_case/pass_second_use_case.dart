@@ -12,7 +12,9 @@ import 'package:domain/dialogue/repository/hero_reaction_repository.dart';
 import 'package:domain/feedback/model/feedback_message.dart';
 import 'package:domain/feedback/repository/feedback_repository.dart';
 import 'package:domain/garden/repository/garden_bed_repository.dart';
+import 'package:domain/goal/repository/goal_count_repository.dart';
 import 'package:domain/mushroom/repository/mushroom_farm_repository.dart';
+import 'package:domain/mycelium/repository/mycelium_repository.dart';
 import 'package:domain/player/model/player_stats.dart';
 import 'package:domain/player/repository/player_repository.dart';
 import 'package:domain/pollution/repository/pollution_repository.dart';
@@ -37,7 +39,9 @@ final class PassSecondUseCase {
   final DialogueRepository _dialogueRepository;
   final FeedbackRepository _feedbackRepository;
   final GardenBedRepository _gardenBedRepository;
+  final GoalCountRepository _goalCountRepository;
   final MushroomFarmRepository _mushroomFarmRepository;
+  final MyceliumRepository _myceliumRepository;
   final HeroReactionRepository _heroReactionRepository;
   final PlayerRepository _playerRepository;
   final PollutionRepository _pollutionRepository;
@@ -52,7 +56,9 @@ final class PassSecondUseCase {
     required this._dialogueRepository,
     required this._feedbackRepository,
     required this._gardenBedRepository,
+    required this._goalCountRepository,
     required this._mushroomFarmRepository,
+    required this._myceliumRepository,
     required this._heroReactionRepository,
     required this._playerRepository,
     required this._pollutionRepository,
@@ -81,7 +87,13 @@ final class PassSecondUseCase {
     if (day.isOver) {
       stats = _endOfDayStats(stats);
       if (day.number >= level.days) {
-        outcome = _constructionRepository.built.containsAll(level.goals) ? .won : .noTimeLeft;
+        outcome =
+            level.isComplete(
+              _constructionRepository.built,
+              _goalCountRepository.counts,
+            )
+            ? .won
+            : .noTimeLeft;
       } else {
         day = GameDay(
           number: day.number + 1,
@@ -103,6 +115,7 @@ final class PassSecondUseCase {
     _tickCompost();
     _tickGardenBed();
     _tickMushroomFarm();
+    _tickMycelium();
     if (_pollutionRepository.pollution.airQuality == .polluted) {
       _react(.darkSky);
     }
@@ -204,6 +217,20 @@ final class PassSecondUseCase {
     _feedbackRepository.show(
       const FeedbackMessage(
         text: 'A mushroom is ready on the farm',
+        mood: .happy,
+      ),
+    );
+  }
+
+  void _tickMycelium() {
+    final wasReady = _myceliumRepository.patch.readyCount;
+    _myceliumRepository.tick();
+    if (_myceliumRepository.patch.readyCount <= wasReady) {
+      return;
+    }
+    _feedbackRepository.show(
+      const FeedbackMessage(
+        text: 'A mycelium block is ready',
         mood: .happy,
       ),
     );

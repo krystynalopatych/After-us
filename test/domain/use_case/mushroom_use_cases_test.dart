@@ -111,7 +111,7 @@ void main() {
       test(
         'without cardboard the lake tap fills bottles as before',
         () async {
-          final bloc = GameBloc()..add(const GameStarted());
+          final bloc = GameBloc(level: .level1)..add(const GameStarted());
           addTearDown(bloc.close);
           await pumpEventQueue();
           deps.material.add(.plastic);

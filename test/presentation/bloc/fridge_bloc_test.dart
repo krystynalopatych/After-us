@@ -52,7 +52,7 @@ void main() {
   test(
     'tapping the fridge with lake water waters it, otherwise opens it',
     () async {
-      final bloc = GameBloc()..add(const GameStarted());
+      final bloc = GameBloc(level: .level1)..add(const GameStarted());
       addTearDown(bloc.close);
       await pumpEventQueue();
       deps.inventory.add(.bottleLakeWater);

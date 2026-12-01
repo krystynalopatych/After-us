@@ -18,7 +18,7 @@ void main() {
   setUp(() async {
     deps = TestDependencies();
     await deps.register();
-    bloc = GameBloc()..add(const GameStarted());
+    bloc = GameBloc(level: .level1)..add(const GameStarted());
     await pumpEventQueue();
   });
 

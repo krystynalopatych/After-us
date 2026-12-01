@@ -16,6 +16,7 @@ import 'package:domain/inventory/use_case/water_bottles_use_case.dart';
 import 'package:domain/location/use_case/travel_use_case.dart';
 import 'package:domain/mushroom/use_case/soak_cardboard_use_case.dart';
 import 'package:domain/mushroom/use_case/use_mushroom_farm_use_case.dart';
+import 'package:domain/mycelium/use_case/collect_mycelium_block_use_case.dart';
 import 'package:domain/pickup/use_case/keep_pickup_use_case.dart';
 import 'package:domain/pickup/use_case/location_pickups_use_case.dart';
 import 'package:domain/pickup/use_case/throw_pickup_use_case.dart';
@@ -26,6 +27,7 @@ import 'package:domain/progress/use_case/level_result_use_case.dart';
 import 'package:domain/progress/use_case/new_game_use_case.dart';
 import 'package:domain/progress/use_case/start_level_use_case.dart';
 import 'package:domain/save/use_case/save_game_use_case.dart';
+import 'package:domain/shelter/use_case/build_shelter_use_case.dart';
 import 'package:domain/soap/use_case/soak_ash_use_case.dart';
 import 'package:domain/soap/use_case/wash_with_soap_use_case.dart';
 import 'package:domain/sound/use_case/hero_voice_use_case.dart';
@@ -48,6 +50,16 @@ import 'package:presentation/di/di_container.dart';
 void registerUseCases() {
   diContainer
     ..registerFactory(
+      () => BuildShelterUseCase(
+        feedbackRepository: diContainer.get(),
+        goalCountRepository: diContainer.get(),
+        inventoryRepository: diContainer.get(),
+        selectionRepository: diContainer.get(),
+        shelterRepository: diContainer.get(),
+        soundRepository: diContainer.get(),
+      ),
+    )
+    ..registerFactory(
       () => BuildStationUseCase(
         materialRepository: diContainer.get(),
         selectionRepository: diContainer.get(),
@@ -69,6 +81,14 @@ void registerUseCases() {
         inventoryRepository: diContainer.get(),
         materialRepository: diContainer.get(),
         selectionRepository: diContainer.get(),
+      ),
+    )
+    ..registerFactory(
+      () => CollectMyceliumBlockUseCase(
+        feedbackRepository: diContainer.get(),
+        inventoryRepository: diContainer.get(),
+        myceliumRepository: diContainer.get(),
+        soundRepository: diContainer.get(),
       ),
     )
     ..registerFactory(
@@ -106,6 +126,7 @@ void registerUseCases() {
         fireRepository: diContainer.get(),
         dialogueRepository: diContainer.get(),
         feedbackRepository: diContainer.get(),
+        goalCountRepository: diContainer.get(),
         heroReactionRepository: diContainer.get(),
         inventoryRepository: diContainer.get(),
         materialRepository: diContainer.get(),
@@ -123,6 +144,7 @@ void registerUseCases() {
         heroReactionRepository: diContainer.get(),
         inventoryRepository: diContainer.get(),
         materialRepository: diContainer.get(),
+        myceliumRepository: diContainer.get(),
         playerRepository: diContainer.get(),
         selectionRepository: diContainer.get(),
         soundRepository: diContainer.get(),
@@ -142,11 +164,14 @@ void registerUseCases() {
     )
     ..registerFactory(
       () => FillBottleUseCase(
+        dialogueRepository: diContainer.get(),
         feedbackRepository: diContainer.get(),
+        heroReactionRepository: diContainer.get(),
         inventoryRepository: diContainer.get(),
         materialRepository: diContainer.get(),
         selectionRepository: diContainer.get(),
         soundRepository: diContainer.get(),
+        waterFilterRepository: diContainer.get(),
       ),
     )
     ..registerFactory(
@@ -196,6 +221,7 @@ void registerUseCases() {
       () => LevelResultUseCase(
         constructionRepository: diContainer.get(),
         dayRepository: diContainer.get(),
+        goalCountRepository: diContainer.get(),
       ),
     )
     ..registerFactory(
@@ -225,7 +251,9 @@ void registerUseCases() {
         dialogueRepository: diContainer.get(),
         feedbackRepository: diContainer.get(),
         gardenBedRepository: diContainer.get(),
+        goalCountRepository: diContainer.get(),
         mushroomFarmRepository: diContainer.get(),
+        myceliumRepository: diContainer.get(),
         heroReactionRepository: diContainer.get(),
         playerRepository: diContainer.get(),
         pollutionRepository: diContainer.get(),
@@ -275,17 +303,21 @@ void registerUseCases() {
         dayRepository: diContainer.get(),
         fridgeRepository: diContainer.get(),
         gardenBedRepository: diContainer.get(),
+        goalCountRepository: diContainer.get(),
         inventoryRepository: diContainer.get(),
         locationRepository: diContainer.get(),
         materialRepository: diContainer.get(),
         mushroomFarmRepository: diContainer.get(),
+        myceliumRepository: diContainer.get(),
         mealRepository: diContainer.get(),
         pickupRepository: diContainer.get(),
         playerRepository: diContainer.get(),
         pollutionRepository: diContainer.get(),
         saveRepository: diContainer.get(),
+        shelterRepository: diContainer.get(),
         stationRepository: diContainer.get(),
         sunSpotRepository: diContainer.get(),
+        waterFilterRepository: diContainer.get(),
       ),
     )
     ..registerFactory(
@@ -335,19 +367,23 @@ void registerUseCases() {
         fireRepository: diContainer.get(),
         fridgeRepository: diContainer.get(),
         gardenBedRepository: diContainer.get(),
+        goalCountRepository: diContainer.get(),
         inventoryRepository: diContainer.get(),
         locationRepository: diContainer.get(),
         materialRepository: diContainer.get(),
         mushroomFarmRepository: diContainer.get(),
+        myceliumRepository: diContainer.get(),
         mealRepository: diContainer.get(),
         pickupRepository: diContainer.get(),
         playerRepository: diContainer.get(),
         pollutionRepository: diContainer.get(),
         saveRepository: diContainer.get(),
         selectionRepository: diContainer.get(),
+        shelterRepository: diContainer.get(),
         soundRepository: diContainer.get(),
         stationRepository: diContainer.get(),
         sunSpotRepository: diContainer.get(),
+        waterFilterRepository: diContainer.get(),
         workbenchRepository: diContainer.get(),
       ),
     )

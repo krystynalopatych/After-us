@@ -299,7 +299,7 @@ void main() {
   test(
     'the game screen turns grey when the soil is polluted',
     () async {
-      final bloc = GameBloc()..add(const GameStarted());
+      final bloc = GameBloc(level: .level3)..add(const GameStarted());
       addTearDown(bloc.close);
       await pumpEventQueue();
 

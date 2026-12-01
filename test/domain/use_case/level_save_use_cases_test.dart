@@ -37,7 +37,9 @@ void main() {
       dayRepository: deps.day,
       fridgeRepository: deps.fridge,
       gardenBedRepository: deps.garden,
+      goalCountRepository: deps.goalCount,
       mushroomFarmRepository: deps.mushroom,
+      myceliumRepository: deps.mycelium,
       inventoryRepository: deps.inventory,
       locationRepository: deps.location,
       materialRepository: deps.material,
@@ -47,9 +49,11 @@ void main() {
       pollutionRepository: deps.pollution,
       saveRepository: deps.save,
       selectionRepository: deps.selection,
+      shelterRepository: deps.shelter,
       soundRepository: deps.sound,
       stationRepository: deps.station,
       sunSpotRepository: deps.sunSpot,
+      waterFilterRepository: deps.waterFilter,
     );
     saveGame = SaveGameUseCase(
       campfireRepository: deps.campfire,
@@ -58,7 +62,9 @@ void main() {
       dayRepository: deps.day,
       fridgeRepository: deps.fridge,
       gardenBedRepository: deps.garden,
+      goalCountRepository: deps.goalCount,
       mushroomFarmRepository: deps.mushroom,
+      myceliumRepository: deps.mycelium,
       inventoryRepository: deps.inventory,
       locationRepository: deps.location,
       materialRepository: deps.material,
@@ -67,8 +73,10 @@ void main() {
       playerRepository: deps.player,
       pollutionRepository: deps.pollution,
       saveRepository: deps.save,
+      shelterRepository: deps.shelter,
       stationRepository: deps.station,
       sunSpotRepository: deps.sunSpot,
+      waterFilterRepository: deps.waterFilter,
     );
   });
 

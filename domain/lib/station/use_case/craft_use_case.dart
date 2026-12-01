@@ -10,6 +10,7 @@ import 'package:domain/inventory/model/inventory_item.dart';
 import 'package:domain/inventory/repository/inventory_repository.dart';
 import 'package:domain/material/model/game_material.dart';
 import 'package:domain/material/repository/material_repository.dart';
+import 'package:domain/mycelium/repository/mycelium_repository.dart';
 import 'package:domain/player/repository/player_repository.dart';
 import 'package:domain/progress/model/game_level.dart';
 import 'package:domain/selection/repository/selection_repository.dart';
@@ -24,6 +25,11 @@ final class CraftUseCase {
   static const _lyeIngredients = {GameMaterial.ash: 1};
   static const _chlorineIngredients = {GameMaterial.chlorine: 1};
   static const _chlorinatedWater = 3;
+  static const _myceliumIngredients = {GameMaterial.cardboard: 1};
+  static const _filterCleaningIngredients = {
+    GameMaterial.sand: 1,
+    GameMaterial.charcoal: 1,
+  };
   static const _moserLampIngredients = {
     GameMaterial.plastic: 1,
     GameMaterial.chlorine: 1,
@@ -36,6 +42,7 @@ final class CraftUseCase {
   final HeroReactionRepository _heroReactionRepository;
   final InventoryRepository _inventoryRepository;
   final MaterialRepository _materialRepository;
+  final MyceliumRepository _myceliumRepository;
   final PlayerRepository _playerRepository;
   final SelectionRepository _selectionRepository;
   final SoundRepository _soundRepository;
@@ -49,6 +56,7 @@ final class CraftUseCase {
     required this._heroReactionRepository,
     required this._inventoryRepository,
     required this._materialRepository,
+    required this._myceliumRepository,
     required this._playerRepository,
     required this._selectionRepository,
     required this._soundRepository,
@@ -72,6 +80,19 @@ final class CraftUseCase {
         level,
       ),
       [InventoryItem.electronics] when materials.isEmpty => _dismantleElectronics(),
+      [InventoryItem.mushrooms]
+          when level == .level3 &&
+              _isExactly(
+                materials,
+                _myceliumIngredients,
+              ) =>
+        _plantMycelium(),
+      [InventoryItem.cloggedWaterFilter]
+          when _isExactly(
+            materials,
+            _filterCleaningIngredients,
+          ) =>
+        _cleanFilter(),
       _ when materials.keys.length == 1 && materials.keys.single == GameMaterial.cardboard => _soakCardboard(
         materials[GameMaterial.cardboard] ?? 0,
         items,
@@ -219,6 +240,36 @@ final class CraftUseCase {
     _show(
       FeedbackMessage(
         text: 'You soaked the cardboard +$cardboard wet cardboard',
+        mood: .happy,
+      ),
+    );
+    return true;
+  }
+
+  bool _plantMycelium() {
+    if (!_myceliumRepository.plant()) {
+      _show(const FeedbackMessage(text: 'All mycelium spots are taken'));
+      return false;
+    }
+    _bookRepository.write(.myceliumBlock);
+    _show(
+      const FeedbackMessage(
+        text: 'A mycelium block started to grow near the house',
+        mood: .happy,
+      ),
+    );
+    return true;
+  }
+
+  bool _cleanFilter() {
+    if (!_inventoryRepository.add(.waterFilter)) {
+      _show(const FeedbackMessage(text: 'Your inventory is full'));
+      return false;
+    }
+    _bookRepository.write(.filterCleaning);
+    _show(
+      const FeedbackMessage(
+        text: 'You cleaned the water filter with fresh sand and charcoal',
         mood: .happy,
       ),
     );

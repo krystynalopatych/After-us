@@ -39,6 +39,7 @@ void main() {
       fireRepository: deps.fire,
       dialogueRepository: deps.dialogue,
       feedbackRepository: deps.feedback,
+      goalCountRepository: deps.goalCount,
       heroReactionRepository: deps.heroReaction,
       inventoryRepository: deps.inventory,
       materialRepository: deps.material,

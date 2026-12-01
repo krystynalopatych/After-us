@@ -59,6 +59,7 @@ extension InventoryItemTitleExtension on InventoryItem {
     .cookingPot => 'Cooking pot',
     .rocketStove => 'Rocket stove',
     .waterFilter => 'Water filter',
+    .cloggedWaterFilter => 'Clogged water filter',
     .clayFridge => 'Clay fridge',
     .gardenBed => 'Garden bed',
     .greenhouse => 'Greenhouse',

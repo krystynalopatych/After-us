@@ -34,6 +34,7 @@ final class LakeWaterRequestUseCase {
       ),
       (InventoryItem.prefilter, _) => const WaterRequest(water: .strained),
       (InventoryItem.waterFilter, _) => const WaterRequest(water: .filtered),
+      (InventoryItem.cloggedWaterFilter, _) => const WaterRequest(water: .lake),
       _ => null,
     };
     if (request == null) {

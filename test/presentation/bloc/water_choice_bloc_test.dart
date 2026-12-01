@@ -16,7 +16,7 @@ void main() {
     'offers the bottles the player has and fills the chosen one',
     () async {
       deps.material.add(.plastic);
-      final bloc = WaterChoiceBloc()..add(const WaterChoiceStarted(.strained));
+      final bloc = WaterChoiceBloc(level: .level1)..add(const WaterChoiceStarted(.strained));
       addTearDown(bloc.close);
       await pumpEventQueue();
 

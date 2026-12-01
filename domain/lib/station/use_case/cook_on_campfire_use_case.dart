@@ -5,6 +5,7 @@ import 'package:domain/dialogue/repository/dialogue_repository.dart';
 import 'package:domain/dialogue/repository/hero_reaction_repository.dart';
 import 'package:domain/feedback/model/feedback_message.dart';
 import 'package:domain/feedback/repository/feedback_repository.dart';
+import 'package:domain/goal/repository/goal_count_repository.dart';
 import 'package:domain/inventory/model/inventory_item.dart';
 import 'package:domain/inventory/repository/inventory_repository.dart';
 import 'package:domain/material/repository/material_repository.dart';
@@ -29,6 +30,7 @@ final class CookOnCampfireUseCase {
   final FireRepository _fireRepository;
   final DialogueRepository _dialogueRepository;
   final FeedbackRepository _feedbackRepository;
+  final GoalCountRepository _goalCountRepository;
   final HeroReactionRepository _heroReactionRepository;
   final InventoryRepository _inventoryRepository;
   final MaterialRepository _materialRepository;
@@ -43,6 +45,7 @@ final class CookOnCampfireUseCase {
     required this._fireRepository,
     required this._dialogueRepository,
     required this._feedbackRepository,
+    required this._goalCountRepository,
     required this._heroReactionRepository,
     required this._inventoryRepository,
     required this._materialRepository,
@@ -84,6 +87,7 @@ final class CookOnCampfireUseCase {
         _bookRepository.write(.clayPot);
       case .makeSoap:
         _bookRepository.write(.soap);
+        _goalCountRepository.add(.soap);
       case _:
         break;
     }

@@ -10,6 +10,7 @@ import 'package:domain/location/repository/location_repository.dart';
 import 'package:domain/location/use_case/travel_use_case.dart';
 import 'package:domain/mushroom/use_case/soak_cardboard_use_case.dart';
 import 'package:domain/pollution/repository/pollution_repository.dart';
+import 'package:domain/progress/model/game_level.dart';
 import 'package:domain/soap/use_case/soak_ash_use_case.dart';
 import 'package:domain/station/model/station.dart';
 import 'package:domain/station/use_case/place_station_use_case.dart';
@@ -23,6 +24,7 @@ part 'game_event.dart';
 part 'game_state.dart';
 
 class GameBloc extends Bloc<GameEvent, GameState> {
+  final GameLevel _level;
   final FillBottleUseCase _fillBottleUseCase;
   final LakeWaterRequestUseCase _lakeWaterRequestUseCase;
   final LocationRepository _locationRepository;
@@ -37,7 +39,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
   final TravelUseCase _travelUseCase;
   final WaterFridgeUseCase _waterFridgeUseCase;
 
-  GameBloc()
+  GameBloc({required this._level})
     : _fillBottleUseCase = diContainer.get(),
       _lakeWaterRequestUseCase = diContainer.get(),
       _locationRepository = diContainer.get(),
@@ -151,6 +153,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
         _fillBottleUseCase(
           bottle,
           water,
+          _level,
         );
       case WaterRequest(:final water):
         emit(state.copyWith(waterChoice: () => water));

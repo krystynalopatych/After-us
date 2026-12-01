@@ -22,6 +22,9 @@ enum HeroReaction {
   soapWashed(line: 'Clean at last... I feel like a person again.'),
   level3Intro(
     line: "I'm not the only one left... Whoever wrote that note will need shelter. I can build it from what others threw away.",
+  ),
+  filterClogged(
+    line: 'The water comes out murky... The filter is full of dirt. Fresh sand and charcoal should fix it.',
   );
 
   final String line;

@@ -5,11 +5,13 @@ import 'package:domain/day/repository/clock_repository.dart';
 import 'package:domain/day/repository/day_repository.dart';
 import 'package:domain/fridge/repository/fridge_repository.dart';
 import 'package:domain/garden/repository/garden_bed_repository.dart';
+import 'package:domain/goal/repository/goal_count_repository.dart';
 import 'package:domain/inventory/model/inventory_stack.dart';
 import 'package:domain/inventory/repository/inventory_repository.dart';
 import 'package:domain/location/repository/location_repository.dart';
 import 'package:domain/material/repository/material_repository.dart';
 import 'package:domain/mushroom/repository/mushroom_farm_repository.dart';
+import 'package:domain/mycelium/repository/mycelium_repository.dart';
 import 'package:domain/pickup/repository/pickup_repository.dart';
 import 'package:domain/player/repository/meal_repository.dart';
 import 'package:domain/player/repository/player_repository.dart';
@@ -19,12 +21,14 @@ import 'package:domain/progress/repository/carry_over_repository.dart';
 import 'package:domain/save/model/game_save.dart';
 import 'package:domain/save/repository/save_repository.dart';
 import 'package:domain/selection/repository/selection_repository.dart';
+import 'package:domain/shelter/repository/shelter_repository.dart';
 import 'package:domain/sound/repository/sound_repository.dart';
 import 'package:domain/station/repository/campfire_repository.dart';
 import 'package:domain/station/repository/fire_repository.dart';
 import 'package:domain/station/repository/station_repository.dart';
 import 'package:domain/station/repository/workbench_repository.dart';
 import 'package:domain/sun_spot/repository/sun_spot_repository.dart';
+import 'package:domain/water_filter/repository/water_filter_repository.dart';
 
 final class StartLevelUseCase {
   final CarryOverRepository _carryOverRepository;
@@ -37,19 +41,23 @@ final class StartLevelUseCase {
   final FireRepository _fireRepository;
   final FridgeRepository _fridgeRepository;
   final GardenBedRepository _gardenBedRepository;
+  final GoalCountRepository _goalCountRepository;
   final InventoryRepository _inventoryRepository;
   final LocationRepository _locationRepository;
   final MaterialRepository _materialRepository;
   final MushroomFarmRepository _mushroomFarmRepository;
+  final MyceliumRepository _myceliumRepository;
   final PickupRepository _pickupRepository;
   final MealRepository _mealRepository;
   final PlayerRepository _playerRepository;
   final PollutionRepository _pollutionRepository;
   final SaveRepository _saveRepository;
   final SelectionRepository _selectionRepository;
+  final ShelterRepository _shelterRepository;
   final SoundRepository _soundRepository;
   final StationRepository _stationRepository;
   final SunSpotRepository _sunSpotRepository;
+  final WaterFilterRepository _waterFilterRepository;
   final WorkbenchRepository _workbenchRepository;
 
   const StartLevelUseCase({
@@ -63,19 +71,23 @@ final class StartLevelUseCase {
     required this._fireRepository,
     required this._fridgeRepository,
     required this._gardenBedRepository,
+    required this._goalCountRepository,
     required this._inventoryRepository,
     required this._locationRepository,
     required this._materialRepository,
     required this._mushroomFarmRepository,
+    required this._myceliumRepository,
     required this._pickupRepository,
     required this._mealRepository,
     required this._playerRepository,
     required this._pollutionRepository,
     required this._saveRepository,
     required this._selectionRepository,
+    required this._shelterRepository,
     required this._soundRepository,
     required this._stationRepository,
     required this._sunSpotRepository,
+    required this._waterFilterRepository,
     required this._workbenchRepository,
   });
 
@@ -109,6 +121,10 @@ final class StartLevelUseCase {
     _fridgeRepository.restore(save.fridge);
     _gardenBedRepository.restore(save.gardenBed);
     _mushroomFarmRepository.restore(save.mushroomFarm);
+    _myceliumRepository.restore(save.myceliumPatch);
+    _shelterRepository.restore(save.shelters);
+    _goalCountRepository.restore(save.goalCounts);
+    _waterFilterRepository.restore(save.filterBottles);
     _mealRepository.restore(save.meals);
     _locationRepository.setLocation(save.location);
   }
@@ -137,6 +153,10 @@ final class StartLevelUseCase {
     _mealRepository.reset();
     _gardenBedRepository.restore(carryOver.gardenBed);
     _mushroomFarmRepository.restore(carryOver.mushroomFarm);
+    _myceliumRepository.reset();
+    _shelterRepository.reset();
+    _goalCountRepository.reset();
+    _waterFilterRepository.reset();
     _locationRepository.setLocation(.house);
   }
 

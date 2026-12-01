@@ -19,6 +19,8 @@ extension BookRecordTextExtension on BookRecord {
     .ash => 'Ash: left in the fire after burning wood',
     .lye => 'Lye: ash soaked in lake water',
     .soap => 'Soap: lye and oil cooked in the fire',
+    .myceliumBlock => 'Mycelium block: 1 cardboard and a mushroom',
+    .filterCleaning => 'Clean filter: clogged filter, sand and charcoal',
   };
 
   String get fact => switch (this) {
@@ -46,5 +48,7 @@ extension BookRecordTextExtension on BookRecord {
     .ash => 'Wood ash is full of potash. People made lye from it for thousands of years before shops sold soap.',
     .lye => 'Water dripping through ash turns into lye. It cuts grease and is the base of homemade soap.',
     .soap => 'Lye and old oil boiled together become soap. Washing hands with it stops many sicknesses from spreading.',
+    .myceliumBlock => 'Mushroom roots glue cardboard into a light, strong block. In 2014 a tower in New York was built from such bricks.',
+    .filterCleaning => 'A filter fills with dirt and stops working. Fresh sand and charcoal make it clean again, like in town water plants.',
   };
 }
