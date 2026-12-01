@@ -26,9 +26,9 @@ class FinalPage extends StatefulWidget {
 }
 
 class _FinalPageState extends State<FinalPage> {
-  static const _contentRight = 120.0;
   static const _contentBottom = 120.0;
   static const _spacing = 24.0;
+  static const _titleStroke = 10.0;
   static const _actionSize = Size(
     320,
     192,
@@ -68,19 +68,33 @@ class _FinalPageState extends State<FinalPage> {
                 isWon: isWon,
               ).image(fit: .cover),
               Positioned(
-                right: _contentRight,
+                left: 0,
+                right: 0,
                 bottom: _contentBottom,
                 child: Column(
                   mainAxisSize: .min,
-                  crossAxisAlignment: .end,
                   spacing: _spacing,
                   children: [
-                    if (_reason(result.outcome) case final reason?)
-                      Text(
-                        reason,
-                        textAlign: .end,
-                        style: typography.banner.copyWith(color: colors.base.red),
-                      ),
+                    Stack(
+                      children: [
+                        if (isWon)
+                          Text(
+                            _title(result.outcome),
+                            textAlign: .center,
+                            style: typography.banner.copyWith(
+                              foreground: Paint()
+                                ..color = colors.base.black
+                                ..style = .stroke
+                                ..strokeWidth = _titleStroke,
+                            ),
+                          ),
+                        Text(
+                          _title(result.outcome),
+                          textAlign: .center,
+                          style: typography.banner.copyWith(color: isWon ? colors.base.white : colors.base.red),
+                        ),
+                      ],
+                    ),
                     Row(
                       mainAxisSize: .min,
                       spacing: _spacing,
@@ -128,8 +142,8 @@ class _FinalPageState extends State<FinalPage> {
     required bool isWon,
   }) => isWon ? context.images.imgWinFinalScreen : context.images.imgFailFinalScreen;
 
-  static String? _reason(LevelOutcome outcome) => switch (outcome) {
-    .won => null,
+  static String _title(LevelOutcome outcome) => switch (outcome) {
+    .won => 'YOU WON!',
     .died => 'YOU DIED',
     .noTimeLeft => 'NO TIME LEFT',
   };
